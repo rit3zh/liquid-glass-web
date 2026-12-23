@@ -12,12 +12,12 @@ class GaussianField {
   rgba: Float32Array<ArrayBuffer> = new Float32Array(0);
   generation = 0;
 
-  private raw: Float32Array<ArrayBuffer> = new Float32Array(0);
-  private horizontal: Float32Array<ArrayBuffer> = new Float32Array(0);
-  private readonly weights: Float32Array<ArrayBuffer> = new Float32Array(17);
+  private raw = new Float32Array(0);
+  private horizontal = new Float32Array(0);
+  private readonly weights = new Float32Array(17);
   private readonly incoming: RoundedField = new RoundedField();
   private readonly outgoing: RoundedField = new RoundedField();
-  private hasOutgoing: boolean = false;
+  private hasOutgoing = false;
   private blend = 0;
 
   constructor(private readonly minimumStep: number) {}
@@ -62,7 +62,7 @@ class GaussianField {
           );
     const step = this.step;
     const localSigma = sigma / step;
-    const weights: Float32Array<ArrayBuffer> = this.weights;
+    const weights = this.weights;
     const maximumRadius = Math.min(
       Math.ceil(localSigma * 4),
       weights.length - 1,
