@@ -1,6 +1,4 @@
-import type { IDocsModule } from "../interface";
-
-function loadDocs(): Promise<IDocsModule> {
+function loadDocs() {
   return import("@/components/docs-layout");
 }
 
