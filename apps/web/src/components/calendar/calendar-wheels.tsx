@@ -21,7 +21,7 @@ const CalendarWheelsBase: FC<ICalendarWheels> = ({
           infinite
           options={CALENDAR_MONTHS}
           value={shown.month}
-          onValueChange={(month: number) => onChange({ ...shown, month })}
+          onValueChange={(month) => onChange({ ...shown, month })}
           classNames={wheelClassNames("rounded-s-full")}
         />
       </div>
@@ -29,7 +29,7 @@ const CalendarWheelsBase: FC<ICalendarWheels> = ({
         <WheelPicker
           options={CALENDAR_YEARS}
           value={shown.year}
-          onValueChange={(year: number) => onChange({ ...shown, year })}
+          onValueChange={(year) => onChange({ ...shown, year })}
           classNames={wheelClassNames("rounded-e-full")}
         />
       </div>
