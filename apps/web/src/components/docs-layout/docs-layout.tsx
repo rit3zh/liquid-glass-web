@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { ComponentType, FC, RefObject } from "react";
 import { DocsPageContext } from "@/components/demo";
+import { DocsDrawer } from "@/components/docs-drawer";
 import { DocsRail } from "@/components/docs-rail";
 import { DocsToc } from "@/components/docs-toc";
 import { GlassBackdrop } from "@liquid-glass/react";
@@ -32,8 +33,10 @@ const DocsLayoutBase: FC<IDocsLayout> = ({
         ref={page}
         className="min-h-dvh overflow-x-clip bg-background"
       >
-        <SiteHeader className="h-auto max-w-[1200px] pt-6 md:pt-10" />
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-6 pt-10 pb-24 md:grid-cols-[232px_minmax(0,640px)] md:gap-14 md:pt-[72px] xl:grid-cols-[232px_minmax(0,640px)_minmax(0,1fr)]">
+        <SiteHeader className="h-auto max-w-[1200px] pt-6 max-md:sticky max-md:-top-3 max-md:z-[75] md:pt-10">
+          <DocsDrawer pathname={pathname} />
+        </SiteHeader>
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-6 pt-8 pb-24 md:grid-cols-[232px_minmax(0,640px)] md:gap-14 md:pt-[72px] xl:grid-cols-[232px_minmax(0,640px)_minmax(0,1fr)]">
           <DocsRail pathname={pathname} />
           <main
             className={cn("relative z-10 min-w-0", wide && "xl:col-span-2")}
