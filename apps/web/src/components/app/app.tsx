@@ -9,9 +9,9 @@ import { NotFound } from "./not-found";
 import { loadDocs } from "./utils/app.util";
 
 const AppBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const pathname: string = usePathname();
+  const pathname = usePathname();
 
-  let page: React.JSX.Element = <NotFound />;
+  let page = <NotFound />;
   if (pathname === "/") {
     page = <HomePage onIdle={loadDocs} />;
   } else if (pathname === "/docs" || pathname.startsWith("/docs/")) {
