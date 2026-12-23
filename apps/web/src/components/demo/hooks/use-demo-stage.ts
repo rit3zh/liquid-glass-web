@@ -1,8 +1,7 @@
 import { useContext } from "react";
 import { StageContext } from "../context";
-import type { TDemoElementRef } from "../interface";
 
-function useDemoStage(): TDemoElementRef | undefined {
+function useDemoStage() {
   return useContext(StageContext) ?? undefined;
 }
 
