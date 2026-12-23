@@ -18,16 +18,16 @@ import type { IGlassMorph } from "../interface";
 
 function useGlassMorph(): IGlassMorph {
   const [expanded, setExpanded] = useState<boolean>(false);
-  const reduced: boolean | null = useReducedMotion();
-  const scale: MotionValue<number> = useMotionValue<number>(1);
-  const blur: MotionValue<number> = useMotionValue<number>(0);
+  const reduced = useReducedMotion();
+  const scale = useMotionValue<number>(1);
+  const blur = useMotionValue<number>(0);
   const filter: MotionValue<string> = useMotionTemplate`blur(${blur}px)`;
-  const goo: MotionValue<number> = useMotionValue<number>(DEMOS_MORPH_APART);
+  const goo = useMotionValue<number>(DEMOS_MORPH_APART);
   const [spacing, setSpacing] = useState<number>(DEMOS_MORPH_APART);
   useMotionValueEvent(goo, "change", setSpacing);
 
   const toggle = () => {
-    setExpanded((on: boolean): boolean => !on);
+    setExpanded((on): boolean => !on);
     if (!reduced) {
       animate(scale, [scale.get(), 1.24, 0.96, 1], DEMOS_MORPH_SWELL);
       animate(blur, [blur.get(), 6.75, 0], DEMOS_MORPH_DEFOCUS);
