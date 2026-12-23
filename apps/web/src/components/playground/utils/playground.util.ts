@@ -1,13 +1,5 @@
 import { PLAYGROUND_PHOTO_VIEWS } from "@/constants/components/playground.const";
 
-function toggleRadio(active: ReadonlySet<string>, label: string) {
-  const next = new Set<string>(active);
-  if (!next.delete(label)) {
-    next.add(label);
-  }
-  return next;
-}
-
 function nextLevel(key: string, value: number): number | undefined {
   const targets: Record<string, number> = {
     ArrowUp: value + 0.05,
@@ -26,4 +18,4 @@ function turnView(view: number, by: number) {
   );
 }
 
-export { nextLevel, toggleRadio, turnView };
+export { nextLevel, turnView };
