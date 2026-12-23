@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { RefObject } from "react";
 import { sileo } from "sileo";
 import { PROSE_COPIED_FOR } from "@/constants/components/prose.const";
-import type { ICopy } from "../interface";
 
-function useCopy(value: string): ICopy {
-  const [copied, setCopied] = useState<boolean>(false);
-  const timer: RefObject<number> = useRef<number>(0);
+function useCopy(value: string) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number>(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = async () => {
