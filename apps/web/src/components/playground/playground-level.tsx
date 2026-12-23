@@ -1,24 +1,12 @@
-import type { FC } from "react";
 import { GlassView } from "@liquid-glass/react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { useLevel } from "./hooks/use-level";
-import type { ILevel, ILevelControl } from "./interface";
+import type { ILevel } from "./interface";
 
-const PlaygroundLevelBase: FC<ILevel> = ({
-  label,
-  svg,
-  color,
-  start,
-}: ILevel & React.ComponentProps<typeof PlaygroundLevelBase>): React.ReactNode &
-  React.JSX.Element => {
-  const {
-    value,
-    onPointerDown,
-    onPointerMove,
-    onRelease,
-    onKeyDown,
-  }: ILevelControl = useLevel(start);
+const PlaygroundLevelBase = ({ label, svg, color, start }: ILevel) => {
+  const { value, onPointerDown, onPointerMove, onRelease, onKeyDown } =
+    useLevel(start);
 
   return (
     <GlassView interactive className="h-[136px] w-14 shrink-0 rounded-[28px]">
