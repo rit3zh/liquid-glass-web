@@ -1,6 +1,4 @@
-import type { ICodeTab } from "../interface";
-
-function installTabs(packages: string): Array<ICodeTab> {
+function installTabs(packages: string) {
   return [
     { label: "bun", code: `bun add ${packages}` },
     { label: "npm", code: `npm install ${packages}` },
@@ -9,7 +7,7 @@ function installTabs(packages: string): Array<ICodeTab> {
   ];
 }
 
-function escapeHtml(text: string): string {
+function escapeHtml(text: string) {
   return text
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
