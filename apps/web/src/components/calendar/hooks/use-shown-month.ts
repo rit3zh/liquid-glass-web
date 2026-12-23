@@ -6,14 +6,16 @@ import {
 import type { IMonth, IShownMonth } from "../interface";
 import { shiftMonth } from "../utils/calendar.util";
 
-function useShownMonth(today: Date): IShownMonth {
-  const [shown, setShown] = useState<IMonth>((): IMonth => ({
-    year: today.getFullYear(),
-    month: today.getMonth(),
-  }));
+function useShownMonth<T extends Date>(today: T): IShownMonth {
+  const [shown, setShown] = useState<IMonth>(
+    (): IMonth => ({
+      year: today.getFullYear(),
+      month: today.getMonth(),
+    }),
+  );
   const [direction, setDirection] = useState<number>(1);
 
-  const turn = (by: number) => {
+  const turn = <T extends number>(by: T) => {
     const next: IMonth = shiftMonth(shown, by);
     if (
       next.year >= CALENDAR_FIRST_YEAR &&
