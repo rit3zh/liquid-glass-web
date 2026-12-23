@@ -1,28 +1,25 @@
-import type { FC } from "react";
 import {
   CALENDAR_DAY_NAME,
   CALENDAR_WEEK_HEIGHT,
 } from "@/constants/components/calendar.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
-import type { ICalendarDays, IMonthDays } from "./interface";
+import type { ICalendarDays } from "./interface";
 import { daysIn } from "./utils/calendar.util";
 
-const CalendarDaysBase: FC<ICalendarDays> = ({
+const CalendarDaysBase = ({
   shown,
   today,
   selected,
   onSelect,
-}: ICalendarDays &
-  React.ComponentProps<typeof CalendarDaysBase>): React.ReactNode &
-  React.JSX.Element => {
+}: ICalendarDays) => {
   const { offset, count } = daysIn(shown);
   return (
     <div className="grid grid-cols-7 place-items-center text-[18px] tracking-[-0.01em]">
-      {Array.from({ length: count }, (__, index: number) => {
-        const date: Date = new Date(shown.year, shown.month, index + 1);
-        const chosen: boolean = date.toDateString() === selected.toDateString();
-        const isToday: boolean = date.toDateString() === today.toDateString();
+      {Array.from({ length: count }, (__, index) => {
+        const date = new Date(shown.year, shown.month, index + 1);
+        const chosen = date.toDateString() === selected.toDateString();
+        const isToday = date.toDateString() === today.toDateString();
         return (
           <div
             key={index}
