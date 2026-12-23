@@ -7,7 +7,7 @@ import "@ncdai/react-wheel-picker/style.css";
 const WheelPickerBase = <TValue extends TWheelPickerValue = string>({
   classNames,
   ...props
-}: TWheelPicker<TValue>): React.ReactNode & React.JSX.Element => {
+}: TWheelPicker<TValue>) => {
   return (
     <WheelPickerPrimitive
       classNames={{
