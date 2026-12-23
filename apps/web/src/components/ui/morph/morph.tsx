@@ -1,14 +1,10 @@
 import { Calligraph } from "calligraph";
 import { useReducedMotion } from "motion/react";
-import type { FC } from "react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IMorph } from "./interface";
 
-const MorphBase: FC<IMorph> = ({
-  children,
-}: IMorph & React.ComponentProps<typeof MorphBase>): React.ReactNode &
-  React.JSX.Element => {
-  const reduced: boolean | null = useReducedMotion();
+const MorphBase = ({ children }: IMorph) => {
+  const reduced = useReducedMotion();
   if (reduced) {
     return <>{children}</>;
   }
