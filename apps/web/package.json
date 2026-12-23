@@ -6,9 +6,10 @@
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy",
-    "symbols": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols scribble.variable eraser.fill square.grid.2x2 square.grid.2x2.fill && bun run symbols:rail && bun run symbols:playground && bun run symbols:apps",
+    "symbols": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols scribble.variable eraser.fill square.grid.2x2 square.grid.2x2.fill && bun run symbols:rail && bun run symbols:playground && bun run symbols:controls && bun run symbols:apps",
     "symbols:rail": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols/rail paperplane.fill hand.tap.fill drop.fill switch.2 book.fill",
-    "symbols:playground": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols/playground airplane wifi antenna.radiowaves.left.and.right personalhotspot sun.max.fill speaker.fill speaker.wave.2.fill speaker.wave.3.fill heart pencil trash magnifyingglass plus:medium minus:medium arrow.right:medium chevron.left:medium chevron.right:medium chevron.down:medium chevron.left:semibold chevron.right:semibold list.bullet textformat calendar clock internaldrive arrow.counterclockwise",
+    "symbols:playground": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols/playground sun.max.fill speaker.fill speaker.wave.2.fill speaker.wave.3.fill heart pencil trash magnifyingglass plus:medium minus:medium arrow.right:medium chevron.left:medium chevron.right:medium chevron.down:medium chevron.up.chevron.down:medium chevron.left:semibold chevron.right:semibold list.bullet textformat calendar clock internaldrive arrow.counterclockwise",
+    "symbols:controls": "swift scripts/sf-symbols-to-svg.swift --layers src/assets/symbols/controls airplane wifi.slash:bold airdrop.slash:bold bluetooth.slash:bold personalhotspot.slash network.connected.to.line.below.fill:semibold",
     "symbols:apps": "swift scripts/sf-symbols-to-svg.swift src/assets/symbols/apps appstore apple.books apple.classical findmy apple.cardio.fitness apple.freeform gamecenter health home apple.invites apple.journal apple.keynote music news apple.numbers apple.pages apple.passwords photos podcasts quicktime reminders apple.support apple.testflight tips wallet envelope map message safari cloud.sun calculator calendar camera clock note.text waveform translate chart.line.uptrend.xyaxis apple.preview apple.photobooth video folder person.crop.circle",
     "test": "vp test",
     "types": "cf workers types"
