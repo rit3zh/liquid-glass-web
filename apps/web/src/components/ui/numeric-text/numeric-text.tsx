@@ -1,6 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import type { FC } from "react";
 import {
   NUMERIC_TEXT_ADVANCE,
   NUMERIC_TEXT_SHOWN,
@@ -15,12 +14,8 @@ import {
   hiddenDigit,
 } from "./utils/numeric-text.util";
 
-const NumericTextBase: FC<INumericText> = ({
-  value,
-}: INumericText &
-  React.ComponentProps<typeof NumericTextBase>): React.ReactNode &
-  React.JSX.Element => {
-  const reduced: boolean | null = useReducedMotion();
+const NumericTextBase = ({ value }: INumericText) => {
+  const reduced = useReducedMotion();
   const text = String(value);
   const [change, setChange] = useState<INumericChange>({
     value,
@@ -28,7 +23,7 @@ const NumericTextBase: FC<INumericText> = ({
     direction: 1,
     places: [],
   });
-  const current: INumericChange =
+  const current =
     change.value === value ? change : changeTo(value, text, change);
   if (current !== change) {
     setChange(current);
@@ -38,12 +33,12 @@ const NumericTextBase: FC<INumericText> = ({
     return <>{value}</>;
   }
 
-  const digits: Array<[number, string]> = [...glyphsOf(text)];
+  const digits = [...glyphsOf(text)];
   return (
     <span className="relative inline-grid h-[1.5em] w-full place-items-center tabular-nums">
       <span className="sr-only">{value}</span>
       <AnimatePresence initial={false} custom={current}>
-        {digits.map(([place, digit]: [number, string]): React.JSX.Element => {
+        {digits.map(([place, digit]) => {
           const x = `${((digits.length - 1) / 2 - place) * NUMERIC_TEXT_ADVANCE}em`;
           return (
             <motion.span
