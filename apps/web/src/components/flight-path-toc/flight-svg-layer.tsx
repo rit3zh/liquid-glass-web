@@ -1,18 +1,13 @@
 import { memo } from "react";
-import type { FC, SVGAttributes } from "react";
 import {
   FLIGHT_PATH_CONTRAIL_SPAN,
   FLIGHT_PATH_NODE_RADIUS,
   FLIGHT_PATH_PLANE_PATH,
 } from "@/constants/components/flight-path-toc.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
-import type {
-  IComputedNode,
-  IFlightGeometry,
-  IFlightSvgLayer,
-} from "./interface";
+import type { IFlightSvgLayer } from "./interface";
 
-const FlightSvgLayerBase: FC<IFlightSvgLayer> = ({
+const FlightSvgLayerBase = ({
   geometry,
   initialIndex,
   uid,
@@ -25,31 +20,23 @@ const FlightSvgLayerBase: FC<IFlightSvgLayer> = ({
   planeGroupRef,
   planeCutoutRef,
   nodesGroupRef,
-}: IFlightSvgLayer &
-  React.ComponentProps<typeof FlightSvgLayerBase>): React.ReactNode &
-  React.JSX.Element => {
+}: IFlightSvgLayer) => {
   const futureMaskId = `toc-future-mask-${uid}`;
   const visitedMaskId = `toc-visited-mask-${uid}`;
   const contrailGradId = `toc-contrail-grad-${uid}`;
   const contrailGlowId = `toc-contrail-glow-${uid}`;
 
-  const {
-    nodes,
-    pathD,
-    approxTotalLength,
-    svgWidth,
-    svgHeight,
-  }: IFlightGeometry = geometry;
-  const canvas: SVGAttributes<SVGElement> = {
+  const { nodes, pathD, approxTotalLength, svgWidth, svgHeight } = geometry;
+  const canvas = {
     x: -20,
     y: -20,
     width: svgWidth + 40,
     height: svgHeight + 40,
   };
-  const parked: IComputedNode = nodes[initialIndex] ?? nodes[0];
-  const parkedX: number = parked?.x ?? 0;
-  const parkedY: number = parked?.y ?? 0;
-  const flown: SVGAttributes<SVGPathElement> = {
+  const parked = nodes[initialIndex] ?? nodes[0];
+  const parkedX = parked?.x ?? 0;
+  const parkedY = parked?.y ?? 0;
+  const flown = {
     strokeDasharray: approxTotalLength,
     strokeDashoffset: approxTotalLength - (parked?.approxArcLength ?? 0),
   };
@@ -96,7 +83,7 @@ const FlightSvgLayerBase: FC<IFlightSvgLayer> = ({
             strokeLinejoin="round"
             {...flown}
           />
-          {nodes.map((node: IComputedNode): React.JSX.Element => (
+          {nodes.map((node) => (
             <circle
               key={node.id}
               cx={node.x}
@@ -116,7 +103,7 @@ const FlightSvgLayerBase: FC<IFlightSvgLayer> = ({
 
         <mask id={visitedMaskId} maskUnits="userSpaceOnUse" {...canvas}>
           <rect {...canvas} fill="white" />
-          {nodes.map((node: IComputedNode): React.JSX.Element => (
+          {nodes.map((node) => (
             <circle
               key={node.id}
               cx={node.x}
@@ -168,7 +155,7 @@ const FlightSvgLayerBase: FC<IFlightSvgLayer> = ({
       )}
 
       <g ref={nodesGroupRef}>
-        {nodes.map((node: IComputedNode, index: number): React.JSX.Element => (
+        {nodes.map((node, index) => (
           <circle
             key={node.id}
             cx={node.x}
