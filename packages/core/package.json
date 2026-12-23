@@ -1,0 +1,20 @@
+{
+  "name": "@liquid-glass/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./container": "./src/container/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./slider": "./src/slider/index.ts",
+    "./switch": "./src/switch/index.ts",
+    "./tabs": "./src/tabs/index.ts",
+    "./constants/*": "./src/constants/*.const.ts",
+    "./utils/*": "./src/utils/*.util.ts"
+  },
+  "devDependencies": {
+    "@liquid-glass/shader-loader": "workspace:*",
+    "typescript": "^7.0.2"
+  }
+}
