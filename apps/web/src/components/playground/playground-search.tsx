@@ -1,10 +1,9 @@
-import type { FC } from "react";
 import magnifyingGlass from "@/assets/symbols/playground/magnifyingglass.svg?raw";
 import { GlassView } from "@liquid-glass/react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const PlaygroundSearchBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PlaygroundSearchBase = () => {
   return (
     <GlassView interactive className="group">
       <label className="flex h-12 cursor-text items-center gap-2.5 px-4">
