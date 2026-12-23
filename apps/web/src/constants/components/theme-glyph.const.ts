@@ -7,7 +7,7 @@ const THEME_GLYPH_TWIST = Math.PI * 0.75;
 const THEME_GLYPH_STAGGER = 0.025;
 const THEME_GLYPH_SETTLE_MS = 1400;
 
-const THEME_GLYPH_DROPLETS: Array<number> = Array.from(
+const THEME_GLYPH_DROPLETS = Array.from(
   { length: 8 },
   (_, index) => (index * Math.PI) / 4,
 );
