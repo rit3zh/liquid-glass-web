@@ -1,9 +1,8 @@
-import type { FC } from "react";
 import { DocPage } from "@/components/doc-page";
 import { Playground } from "@/components/playground";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const PlaygroundPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PlaygroundPageBase = () => {
   return (
     <DocPage
       href="/docs/playground"
