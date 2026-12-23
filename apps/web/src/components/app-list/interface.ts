@@ -42,7 +42,6 @@ type TApp =
   | "Voice Memos"
   | "Wallet"
   | "Weather";
-
 type TAppTab = "home" | "browse" | "loops" | "library";
 
 interface IAppRows {
