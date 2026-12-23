@@ -1,0 +1,3 @@
+const GLASS_SLIDER_HEIGHT = 40;
+
+export { GLASS_SLIDER_HEIGHT };
