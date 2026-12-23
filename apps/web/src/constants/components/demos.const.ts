@@ -105,7 +105,7 @@ const DEMOS_TAB_SIZES: Record<TAppTab, string> = {
   library: "text-[26px]",
 };
 
-const DEMOS_MENU_SORTS: Array<string> = ["Title", "Date Added", "Last Played"];
+const DEMOS_MENU_SORTS = ["Title", "Date Added", "Last Played"];
 
 export {
   DEMOS_LENS_VARIANTS,
