@@ -1,3 +1,4 @@
+import { GlassContainer } from "@liquid-glass/react";
 import speakerLow from "@/assets/symbols/playground/speaker.wave.2.fill.svg?raw";
 import sun from "@/assets/symbols/playground/sun.max.fill.svg?raw";
 import { Calendar } from "@/components/calendar";
@@ -24,7 +25,7 @@ const PlaygroundBase = () => {
       <div className="grid grid-cols-[268px] justify-center gap-6 py-8 @min-[600px]:grid-cols-[268px_268px] @min-[840px]:grid-cols-[264px_252px_264px] @min-[840px]:gap-5">
         <PlaygroundColumn>
           <ControlCenter />
-          <div className="grid grid-cols-2 gap-3">
+          <GlassContainer spacing={0} className="flex justify-center gap-3">
             <PlaygroundLevel
               label="Brightness"
               svg={sun}
@@ -37,7 +38,7 @@ const PlaygroundBase = () => {
               color={PLAYGROUND_BLUE}
               start={0.7}
             />
-          </div>
+          </GlassContainer>
         </PlaygroundColumn>
         <PlaygroundColumn>
           <PlaygroundPhoto />
