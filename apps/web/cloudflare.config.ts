@@ -8,7 +8,7 @@ export default defineConfig({
     entrypoint,
     assets: {
       notFoundHandling: "single-page-application",
-      runWorkerFirst: ["/api/*"],
+      runWorkerFirst: ["/", "/docs", "/docs/*", "/api/*"],
     },
     observability: {
       enabled: true,
@@ -17,6 +17,7 @@ export default defineConfig({
       issues: { enabled: true },
     },
     env: {
+      ASSETS: bindings.assets(),
       WORLD: bindings.text("World"),
     },
   },
