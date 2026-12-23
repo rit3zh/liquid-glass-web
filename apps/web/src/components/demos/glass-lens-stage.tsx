@@ -1,16 +1,14 @@
 import { useState } from "react";
-import type { FC } from "react";
 import { useDemoScheme } from "@/components/demo";
-import type { TDemoScheme } from "@/components/demo/interface";
 import { SegmentedControl } from "@liquid-glass/react/segmented";
 import type { TGlassVariant } from "@liquid-glass/core";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { DraggableLens } from "./draggable-lens";
 import { asVariant } from "./utils/demos.util";
 
-const GlassLensStageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const GlassLensStageBase = () => {
   const [variant, setVariant] = useState<TGlassVariant>("loupe");
-  const scheme: TDemoScheme = useDemoScheme();
+  const scheme = useDemoScheme();
   return (
     <>
       <DraggableLens variant={variant} />
