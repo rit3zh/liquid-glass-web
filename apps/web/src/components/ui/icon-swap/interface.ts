@@ -4,7 +4,6 @@ interface IIconSwap {
   swapped: boolean;
   from: ReactNode;
   to: ReactNode;
-  turn?: boolean;
 }
 
 export { type IIconSwap };
