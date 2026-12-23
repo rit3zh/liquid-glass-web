@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FC, RefObject } from "react";
 import chevronRight from "@/assets/symbols/playground/chevron.right.semibold.svg?raw";
 import { GlassView } from "@liquid-glass/react";
+import { NumericLabel } from "@/components/ui/numeric-text";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import {
   CALENDAR_ARROWS,
@@ -18,6 +19,7 @@ import {
   CALENDAR_WEEKDAYS,
   CALENDAR_WHEEL_HEIGHT,
 } from "@/constants/components/calendar.const";
+import { NUMERIC_TEXT_GLIDE } from "@/constants/components/numeric-text.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { CalendarDays } from "./calendar-days";
@@ -34,6 +36,7 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
   const swiped = useRef<boolean>(false);
 
   const { offset, count } = daysIn(shown);
+  const title = `${CALENDAR_MONTHS[shown.month]?.label} ${shown.year}`;
   const weeks = Math.ceil((offset + count) / 7);
 
   return (
@@ -49,15 +52,22 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
           )}
         >
           <span aria-live="polite">
-            {CALENDAR_MONTHS[shown.month]?.label} {shown.year}
+            <NumericLabel text={title} value={shown.year * 12 + shown.month} />
           </span>
-          <SfSymbol
-            svg={chevronRight}
-            className={cn(
-              "text-[12px] text-(--blue) transition-[rotate] duration-300 ease-out-quint",
-              choosing && "rotate-90",
-            )}
-          />
+          <motion.span
+            layout="position"
+            layoutDependency={title}
+            transition={NUMERIC_TEXT_GLIDE}
+            className="inline-flex"
+          >
+            <SfSymbol
+              svg={chevronRight}
+              className={cn(
+                "text-[12px] text-(--blue) transition-[rotate] duration-300 ease-out-quint",
+                choosing && "rotate-90",
+              )}
+            />
+          </motion.span>
         </button>
         <div
           inert={choosing}
@@ -114,11 +124,9 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
                 aria-hidden="true"
                 className="grid h-6 grid-cols-7 place-items-center text-[11px] font-semibold text-black/30 uppercase dark:text-white/30"
               >
-                {CALENDAR_WEEKDAYS.map(
-                  (name: string): React.JSX.Element => (
-                    <span key={name}>{name}</span>
-                  ),
-                )}
+                {CALENDAR_WEEKDAYS.map((name: string): React.JSX.Element => (
+                  <span key={name}>{name}</span>
+                ))}
               </div>
               <div className="relative">
                 <AnimatePresence initial={false} custom={direction}>
