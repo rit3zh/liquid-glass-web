@@ -1,0 +1,30 @@
+{
+  "name": "@liquid-glass/react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/glass/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./segmented": "./src/segmented/index.ts",
+    "./slider": "./src/slider/index.ts",
+    "./switch": "./src/switch/index.ts",
+    "./tabs": "./src/tabs/index.ts",
+    "./utils/*": "./src/utils/*.util.ts"
+  },
+  "dependencies": {
+    "@liquid-glass/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@liquid-glass/shader-loader": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "cn": "^0.5.2",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
