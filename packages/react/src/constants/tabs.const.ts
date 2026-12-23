@@ -1,0 +1,3 @@
+const GLASS_TABS_HEIGHT = 58;
+
+export { GLASS_TABS_HEIGHT };
