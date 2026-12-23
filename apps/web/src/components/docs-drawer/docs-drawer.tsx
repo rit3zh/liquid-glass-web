@@ -1,5 +1,4 @@
 import { Drawer } from "@base-ui/react/drawer";
-import type { FC } from "react";
 import {
   DOCS_DRAWER_BACKDROP_CLASS,
   DOCS_DRAWER_POPUP_CLASS,
@@ -10,10 +9,7 @@ import { DocsDrawerLink } from "./docs-drawer-link";
 import { useDrawerOpen } from "./hooks/use-drawer-open";
 import type { IDocsDrawer } from "./interface";
 
-const DocsDrawerBase: FC<IDocsDrawer> = ({
-  pathname,
-}: IDocsDrawer & React.ComponentProps<typeof DocsDrawerBase>): React.ReactNode &
-  React.JSX.Element => {
+const DocsDrawerBase = ({ pathname }: IDocsDrawer) => {
   const { open, setOpen } = useDrawerOpen();
 
   return (
