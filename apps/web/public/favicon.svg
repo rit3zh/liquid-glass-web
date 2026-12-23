@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    .mark { fill: #0a0a0a }
+    .glint { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #fafafa }
+      .glint { fill: #0a0a0a }
+    }
+  </style>
+  <circle class="mark" cx="8" cy="8" r="8" />
+  <circle class="glint" cx="5.5" cy="5.5" r="2.5" opacity=".8" />
+</svg>
