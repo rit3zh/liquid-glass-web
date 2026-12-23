@@ -9,7 +9,7 @@ const PlaygroundLevelBase = ({ label, svg, color, start }: ILevel) => {
     useLevel(start);
 
   return (
-    <GlassView interactive className="h-[136px] w-14 shrink-0 rounded-[28px]">
+    <GlassView interactive className="h-[126px] rounded-[34px]">
       <div
         role="slider"
         tabIndex={0}
