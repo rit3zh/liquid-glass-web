@@ -12,7 +12,6 @@ const IconSwapBase: FC<IIconSwap> = ({
   swapped,
   from,
   to,
-  turn = false,
 }: IIconSwap & React.ComponentProps<typeof IconSwapBase>): React.ReactNode &
   React.JSX.Element => {
   return (
@@ -21,7 +20,6 @@ const IconSwapBase: FC<IIconSwap> = ({
         className={cn(
           ICON_SWAP_CLASS,
           swapped ? ICON_SWAP_HIDDEN_CLASS : ICON_SWAP_SHOWN_CLASS,
-          swapped && turn && "rotate-60 motion-reduce:rotate-0",
         )}
       >
         {from}
@@ -30,7 +28,6 @@ const IconSwapBase: FC<IIconSwap> = ({
         className={cn(
           ICON_SWAP_CLASS,
           swapped ? ICON_SWAP_SHOWN_CLASS : ICON_SWAP_HIDDEN_CLASS,
-          !swapped && turn && "-rotate-60 motion-reduce:rotate-0",
         )}
       >
         {to}
