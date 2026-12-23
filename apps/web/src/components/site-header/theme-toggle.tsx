@@ -1,13 +1,11 @@
-import type { FC } from "react";
 import { useTheme } from "@/hooks/use-theme";
-import type { TTheme } from "@/utils/interface";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { setTheme } from "@/utils/theme.util";
 import { ThemeGlyph } from "./theme-glyph";
 
-const ThemeToggleBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const theme: TTheme = useTheme();
-  const next: TTheme = theme === "dark" ? "light" : "dark";
+const ThemeToggleBase = () => {
+  const theme = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
 
   return (
     <button
