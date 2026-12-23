@@ -172,7 +172,7 @@ const SliderBase: FC<ISlider> = ({
         className={cn(
           "group/slider relative isolate h-full min-w-0 flex-1 touch-pan-y rounded-full outline-none",
           "focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent",
-          disabled ? "cursor-default" : "cursor-pointer",
+          disabled ? "cursor-default" : "cursor-grab active:cursor-grabbing",
         )}
         style={{ WebkitTapHighlightColor: "transparent" }}
         onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
