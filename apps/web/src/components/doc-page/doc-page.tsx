@@ -1,25 +1,13 @@
 import { useEffect } from "react";
-import type { FC } from "react";
 import { Link } from "@/components/ui/link";
 import { DOCS_PAGES } from "@/constants/docs.const";
-import type { IDocsPageLink } from "@/constants/interface";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IDocPage } from "./interface";
 
-const DocPageBase: FC<IDocPage> = ({
-  href,
-  title,
-  lead,
-  children,
-}: IDocPage & React.ComponentProps<typeof DocPageBase>): React.ReactNode &
-  React.JSX.Element => {
-  const index: number = DOCS_PAGES.findIndex(
-    (page: IDocsPageLink): boolean => page.href === href,
-  );
-  const previous: IDocsPageLink | undefined =
-    index > 0 ? DOCS_PAGES[index - 1] : undefined;
-  const next: IDocsPageLink | undefined =
-    index >= 0 ? DOCS_PAGES[index + 1] : undefined;
+const DocPageBase = ({ href, title, lead, children }: IDocPage) => {
+  const index = DOCS_PAGES.findIndex((page) => page.href === href);
+  const previous = index > 0 ? DOCS_PAGES[index - 1] : undefined;
+  const next = index >= 0 ? DOCS_PAGES[index + 1] : undefined;
 
   useEffect(() => {
     document.title = `${title} · Liquid Glass`;
