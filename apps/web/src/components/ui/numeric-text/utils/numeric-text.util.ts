@@ -4,31 +4,39 @@ import {
   NUMERIC_TEXT_FADE,
   NUMERIC_TEXT_GLIDE,
   NUMERIC_TEXT_HIDDEN_SCALE,
+  NUMERIC_TEXT_LETTER,
+  NUMERIC_TEXT_LETTER_PLACE,
   NUMERIC_TEXT_ROLL,
   NUMERIC_TEXT_SEQUENCE,
+  NUMERIC_TEXT_SPREAD,
   NUMERIC_TEXT_TRAVEL,
 } from "@/constants/components/numeric-text.const";
 import type { INumericChange } from "../interface";
 
-function digitsOf(value: number): Map<number, string> {
-  const text: string = String(value);
+function glyphsOf(text: string): Map<number, string> {
   return new Map<number, string>(
-    Array.from(text, (digit: string, index: number): [number, string] => [
-      text.length - 1 - index,
-      digit,
+    Array.from(text, (glyph: string, index: number): [number, string] => [
+      NUMERIC_TEXT_LETTER.test(glyph)
+        ? NUMERIC_TEXT_LETTER_PLACE - index
+        : text.length - 1 - index,
+      glyph,
     ]),
   );
 }
 
-function changeTo(value: number, from: INumericChange): INumericChange {
-  const before: Map<number, string> = digitsOf(from.value);
-  const after: Map<number, string> = digitsOf(value);
+function changeTo(
+  value: number,
+  text: string,
+  from: INumericChange,
+): INumericChange {
+  const before: Map<number, string> = glyphsOf(from.text);
+  const after: Map<number, string> = glyphsOf(text);
   const places: Array<number> = [
     ...new Set<number>([...before.keys(), ...after.keys()]),
   ]
     .filter((place: number): boolean => before.get(place) !== after.get(place))
     .toSorted((a: number, b: number): number => b - a);
-  return { value, direction: value > from.value ? 1 : -1, places };
+  return { value, text, direction: value > from.value ? 1 : -1, places };
 }
 
 function hiddenDigit(side: number): TargetAndTransition {
@@ -41,8 +49,11 @@ function hiddenDigit(side: number): TargetAndTransition {
 }
 
 function digitTiming(change: INumericChange, place: number): Transition {
-  const delay: number =
-    Math.max(change.places.indexOf(place), 0) * NUMERIC_TEXT_SEQUENCE;
+  const step: number = Math.min(
+    NUMERIC_TEXT_SEQUENCE,
+    NUMERIC_TEXT_SPREAD / Math.max(change.places.length - 1, 1),
+  );
+  const delay: number = Math.max(change.places.indexOf(place), 0) * step;
   return {
     ...NUMERIC_TEXT_FADE,
     delay,
@@ -60,4 +71,4 @@ function digitVariants(place: number): Variants {
   };
 }
 
-export { changeTo, digitsOf, digitTiming, digitVariants, hiddenDigit };
+export { changeTo, digitTiming, digitVariants, glyphsOf, hiddenDigit };
