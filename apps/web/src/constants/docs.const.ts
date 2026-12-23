@@ -64,7 +64,7 @@ const DOCS_SECTIONS: Array<IDocsSection> = [
 ];
 
 const DOCS_PAGES: Array<IDocsPageLink> = DOCS_SECTIONS.flatMap(
-  (section: IDocsSection): Array<IDocsPageLink> => section.pages,
+  (section) => section.pages,
 );
 
 export { DOCS_PAGES, DOCS_SECTIONS };
