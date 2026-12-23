@@ -16,7 +16,7 @@ const AppRowsBase: FC<IAppRows> = ({
   React.JSX.Element => {
   return (
     <ul className="m-0 list-none px-6">
-      {names.map((name: TApp, index: number): React.JSX.Element => (
+      {names.map((name: TApp, index) => (
         <li
           key={name}
           className={cn(
