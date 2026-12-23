@@ -1,5 +1,9 @@
 import { GlassView } from "@liquid-glass/react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
+import {
+  PLAYGROUND_LEVEL_CLIP,
+  PLAYGROUND_LEVEL_TINT,
+} from "@/constants/components/playground.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { useLevel } from "./hooks/use-level";
 import type { ILevel } from "./interface";
@@ -9,7 +13,12 @@ const PlaygroundLevelBase = ({ label, svg, color, start }: ILevel) => {
     useLevel(start);
 
   return (
-    <GlassView interactive className="h-[126px] rounded-[34px]">
+    <GlassView
+      interactive
+      variant="clear"
+      tint={PLAYGROUND_LEVEL_TINT}
+      className="h-[126px] w-[57px]"
+    >
       <div
         role="slider"
         tabIndex={0}
@@ -23,12 +32,17 @@ const PlaygroundLevelBase = ({ label, svg, color, start }: ILevel) => {
         onPointerUp={onRelease}
         onPointerCancel={onRelease}
         onKeyDown={onKeyDown}
-        className="absolute inset-0 cursor-grab touch-none overflow-hidden rounded-[inherit] bg-black/8 active:cursor-grabbing dark:bg-white/8"
+        className="absolute inset-0 cursor-grab touch-none rounded-[inherit] active:cursor-grabbing"
       >
         <div
-          className="absolute inset-0 origin-bottom bg-white dark:bg-white/90"
-          style={{ transform: `scaleY(${value})` }}
-        />
+          className="absolute inset-0 overflow-hidden rounded-[inherit]"
+          style={{ clipPath: PLAYGROUND_LEVEL_CLIP }}
+        >
+          <div
+            className="absolute inset-0 origin-bottom bg-white/92 dark:bg-white/88"
+            style={{ transform: `scaleY(${value})` }}
+          />
+        </div>
         <span
           className="absolute inset-x-0 bottom-4 grid place-items-center"
           style={{ color }}
