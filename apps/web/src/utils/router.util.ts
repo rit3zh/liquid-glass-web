@@ -1,6 +1,6 @@
-const routeListeners: Set<() => void> = new Set<() => void>();
+const routeListeners = new Set<() => void>();
 
-function subscribePathname(change: () => void): () => void {
+function subscribePathname(change: () => void) {
   routeListeners.add(change);
   window.addEventListener("popstate", change);
   return () => {
@@ -9,16 +9,16 @@ function subscribePathname(change: () => void): () => void {
   };
 }
 
-function normalizePathname(pathname: string): string {
+function normalizePathname(pathname: string) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }
 
-function currentPathname(): string {
+function currentPathname() {
   return normalizePathname(window.location.pathname);
 }
 
 function navigate(href: string) {
-  const url: URL = new URL(href, window.location.href);
+  const url = new URL(href, window.location.href);
   if (normalizePathname(url.pathname) === currentPathname() && url.hash) {
     window.location.hash = url.hash;
     return;
@@ -27,7 +27,7 @@ function navigate(href: string) {
   for (const listener of routeListeners) {
     listener();
   }
-  const target: HTMLElement | null = url.hash
+  const target = url.hash
     ? document.getElementById(decodeURIComponent(url.hash.slice(1)))
     : null;
   if (target) {
