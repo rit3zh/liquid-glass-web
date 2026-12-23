@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import arrowRight from "@/assets/symbols/playground/arrow.right.medium.svg?raw";
 import { GlassContainer, GlassView } from "@liquid-glass/react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
@@ -8,7 +7,7 @@ import {
 } from "@/constants/components/playground.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const PlaygroundButtonsBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PlaygroundButtonsBase = () => {
   return (
     <GlassContainer
       spacing={PLAYGROUND_BUTTON_GAP}
