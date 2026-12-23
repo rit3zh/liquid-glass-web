@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent, RefObject } from "react";
-import type { ILevelControl, ILevelDrag } from "../interface";
+import type { KeyboardEvent, PointerEvent } from "react";
+import type { ILevelDrag } from "../interface";
 import { nextLevel } from "../utils/playground.util";
 
-function useLevel(start: number): ILevelControl {
-  const [value, setValue] = useState<number>(start);
-  const drag: RefObject<ILevelDrag | null> = useRef<ILevelDrag | null>(null);
+function useLevel(start: number) {
+  const [value, setValue] = useState(start);
+  const drag = useRef<ILevelDrag>(null);
 
   const set = (next: number) => setValue(Math.min(Math.max(next, 0), 1));
 
@@ -31,7 +31,7 @@ function useLevel(start: number): ILevelControl {
       drag.current = null;
     },
     onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
-      const next: number | undefined = nextLevel(event.key, value);
+      const next = nextLevel(event.key, value);
       if (next !== undefined) {
         event.preventDefault();
         set(next);
