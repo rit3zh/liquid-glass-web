@@ -9,9 +9,9 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import type { INumericChange, INumericText } from "./interface";
 import {
   changeTo,
-  digitsOf,
   digitTiming,
   digitVariants,
+  glyphsOf,
   hiddenDigit,
 } from "./utils/numeric-text.util";
 
@@ -21,13 +21,15 @@ const NumericTextBase: FC<INumericText> = ({
   React.ComponentProps<typeof NumericTextBase>): React.ReactNode &
   React.JSX.Element => {
   const reduced: boolean | null = useReducedMotion();
+  const text = String(value);
   const [change, setChange] = useState<INumericChange>({
     value,
+    text,
     direction: 1,
     places: [],
   });
   const current: INumericChange =
-    change.value === value ? change : changeTo(value, change);
+    change.value === value ? change : changeTo(value, text, change);
   if (current !== change) {
     setChange(current);
   }
@@ -36,7 +38,7 @@ const NumericTextBase: FC<INumericText> = ({
     return <>{value}</>;
   }
 
-  const digits: Array<[number, string]> = [...digitsOf(value)];
+  const digits: Array<[number, string]> = [...glyphsOf(text)];
   return (
     <span className="relative inline-grid h-[1.5em] w-full place-items-center tabular-nums">
       <span className="sr-only">{value}</span>
