@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { SegmentedDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, PropList } from "@/components/prose";
@@ -9,8 +8,7 @@ import {
 } from "@/constants/components/segmented-control-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const SegmentedControlPageBase: FC = (): React.ReactNode &
-  React.JSX.Element => {
+const SegmentedControlPageBase = () => {
   return (
     <DocPage
       href="/docs/segmented-control"
