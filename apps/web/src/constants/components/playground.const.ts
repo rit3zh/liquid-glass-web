@@ -1,8 +1,4 @@
-import type {
-  TargetAndTransition,
-  ValueAnimationTransition,
-  Variants,
-} from "motion/react";
+import type { ValueAnimationTransition, Variants } from "motion/react";
 import airplane from "@/assets/symbols/playground/airplane.svg?raw";
 import cellular from "@/assets/symbols/playground/antenna.radiowaves.left.and.right.svg?raw";
 import calendar from "@/assets/symbols/playground/calendar.svg?raw";
@@ -47,10 +43,7 @@ const PLAYGROUND_ACCORDION_FOLD: ISpringTransition = {
 
 const PLAYGROUND_FILL_CLASS = "bg-black/5 dark:bg-white/10";
 
-const PLAYGROUND_ACTIVE_RADIOS: ReadonlySet<string> = new Set<string>([
-  "Wi-Fi",
-  "Cellular",
-]);
+const PLAYGROUND_ACTIVE_RADIOS = new Set<string>(["Wi-Fi", "Cellular"]);
 
 const PLAYGROUND_RADIOS: Array<IRadio> = [
   { label: "Airplane Mode", svg: airplane, on: "#FF9500" },
@@ -59,11 +52,7 @@ const PLAYGROUND_RADIOS: Array<IRadio> = [
   { label: "Personal Hotspot", svg: hotspot, on: "#34C759" },
 ];
 
-const PLAYGROUND_PHOTO_VIEWS: Array<string> = [
-  "-41% -34%",
-  "-3% -37%",
-  "0% -67%",
-];
+const PLAYGROUND_PHOTO_VIEWS = ["-41% -34%", "-3% -37%", "0% -67%"];
 
 const PLAYGROUND_LOUPE_SIZE = 96;
 const PLAYGROUND_LOUPE_INSET = 4;
@@ -149,7 +138,7 @@ const PLAYGROUND_TOOL_GLASS: Variants = {
     scale: 0.7,
     transition: { type: "spring", duration: 0.6, bounce: 0 },
   },
-  shown: (index: number): TargetAndTransition => ({
+  shown: (index: number) => ({
     x: (index + 1) * PLAYGROUND_TOOL_STEP,
     scale: 1,
     transition: {
