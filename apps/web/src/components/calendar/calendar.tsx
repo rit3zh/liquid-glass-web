@@ -1,7 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import type { PanInfo } from "motion/react";
 import { useRef, useState } from "react";
-import type { FC, RefObject } from "react";
 import chevronRight from "@/assets/symbols/playground/chevron.right.semibold.svg?raw";
 import { GlassView } from "@liquid-glass/react";
 import { NumericLabel } from "@/components/ui/numeric-text";
@@ -25,14 +23,13 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import { CalendarDays } from "./calendar-days";
 import { CalendarWheels } from "./calendar-wheels";
 import { useShownMonth } from "./hooks/use-shown-month";
-import type { ICalendarArrow } from "./interface";
 import { daysIn } from "./utils/calendar.util";
 
-const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const [today] = useState<Date>((): Date => new Date());
-  const [selected, setSelected] = useState<Date>(today);
+const CalendarBase = () => {
+  const [today] = useState(() => new Date());
+  const [selected, setSelected] = useState(today);
   const { shown, setShown, direction, turn } = useShownMonth(today);
-  const [choosing, setChoosing] = useState<boolean>(false);
+  const [choosing, setChoosing] = useState(false);
   const swiped = useRef<boolean>(false);
 
   const { offset, count } = daysIn(shown);
@@ -76,12 +73,12 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
             choosing && "opacity-0",
           )}
         >
-          {CALENDAR_ARROWS.map(({ label, svg, by }: ICalendarArrow) => (
+          {CALENDAR_ARROWS.map(({ label, svg, by }) => (
             <button
               key={label}
               type="button"
               aria-label={label}
-              onClick={() => turn<number>(by)}
+              onClick={() => turn(by)}
               className="grid size-8 place-items-center rounded-full active:opacity-40"
             >
               <SfSymbol svg={svg} className="text-[18px]" />
@@ -124,7 +121,7 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
                 aria-hidden="true"
                 className="grid h-6 grid-cols-7 place-items-center text-[11px] font-semibold text-black/30 uppercase dark:text-white/30"
               >
-                {CALENDAR_WEEKDAYS.map((name: string): React.JSX.Element => (
+                {CALENDAR_WEEKDAYS.map((name) => (
                   <span key={name}>{name}</span>
                 ))}
               </div>
@@ -148,10 +145,7 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
                     onDragStart={() => {
                       swiped.current = true;
                     }}
-                    onDragEnd={(
-                      _: MouseEvent | TouchEvent | PointerEvent,
-                      { offset: moved }: PanInfo,
-                    ) => {
+                    onDragEnd={(_, { offset: moved }) => {
                       if (Math.abs(moved.x) > CALENDAR_SWIPE_DISTANCE) {
                         turn(moved.x < 0 ? 1 : -1);
                       }
@@ -162,7 +156,7 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
                       shown={shown}
                       today={today}
                       selected={selected}
-                      onSelect={(date: Date) => {
+                      onSelect={(date) => {
                         if (!swiped.current) {
                           setSelected(date);
                         }
