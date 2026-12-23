@@ -1,5 +1,4 @@
 import { AnimatePresence, motion } from "motion/react";
-import type { FC } from "react";
 import eraser from "@/assets/symbols/eraser.fill.svg?raw";
 import scribble from "@/assets/symbols/scribble.variable.svg?raw";
 import {
@@ -15,11 +14,9 @@ import {
 } from "@/constants/components/demos.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { useGlassMorph } from "./hooks/use-glass-morph";
-import type { IGlassMorph } from "./interface";
 
-const MotionStageBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const { expanded, scale, filter, spacing, toggle }: IGlassMorph =
-    useGlassMorph();
+const MotionStageBase = () => {
+  const { expanded, scale, filter, spacing, toggle } = useGlassMorph();
 
   return (
     <div className="flex flex-col items-center gap-14">
