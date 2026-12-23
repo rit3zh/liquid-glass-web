@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import type { FC, RefObject } from "react";
 import { GlassBackdrop, MotionGlassLens } from "@liquid-glass/react";
 import { GithubStars } from "@/components/github-stars";
 import { ThemeToggle } from "@/components/site-header";
@@ -20,13 +19,8 @@ import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IHomePage } from "./interface";
 
-const HomePageBase: FC<IHomePage> = ({
-  onIdle,
-}: IHomePage & React.ComponentProps<typeof HomePageBase>): React.ReactNode &
-  React.JSX.Element => {
-  const page: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(
-    null,
-  );
+const HomePageBase = ({ onIdle }: IHomePage) => {
+  const page = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "Liquid Glass";
@@ -36,10 +30,7 @@ const HomePageBase: FC<IHomePage> = ({
     if (!onIdle) {
       return;
     }
-    const timer: number = window.setTimeout(
-      () => void onIdle(),
-      HOME_IDLE_DELAY_MS,
-    );
+    const timer = window.setTimeout(() => void onIdle(), HOME_IDLE_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [onIdle]);
 
