@@ -1,12 +1,8 @@
-import type { FC } from "react";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IDrawnCheck } from "./interface";
 
-const DrawnCheckBase: FC<IDrawnCheck> = ({
-  shown,
-}: IDrawnCheck & React.ComponentProps<typeof DrawnCheckBase>): React.ReactNode &
-  React.JSX.Element => {
+const DrawnCheckBase = ({ shown }: IDrawnCheck) => {
   return (
     <svg
       viewBox="0 0 24 24"
