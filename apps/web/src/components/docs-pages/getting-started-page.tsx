@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { DocPage } from "@/components/doc-page";
 import {
   CodeBlock,
@@ -17,7 +16,7 @@ import {
 } from "@/constants/components/getting-started-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const GettingStartedPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const GettingStartedPageBase = () => {
   return (
     <DocPage
       href="/docs/getting-started"
