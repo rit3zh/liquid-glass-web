@@ -30,7 +30,7 @@ interface IShownMonth {
   shown: IMonth;
   setShown: (next: IMonth) => void;
   direction: number;
-  turn: (by: number) => void;
+  turn: <T extends number>(by: T) => void;
 }
 
 interface IMonth {
