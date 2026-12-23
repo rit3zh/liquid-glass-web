@@ -1,9 +1,8 @@
-import type { ReactNode } from "react";
 import { DocLink } from "@/components/prose/doc-link";
 
-const OVERVIEW_PAGE_COLUMNS: Array<string> = ["Component", "What it is"];
+const OVERVIEW_PAGE_COLUMNS = ["Component", "What it is"];
 
-const OVERVIEW_PAGE_ROWS: Array<Array<ReactNode>> = [
+const OVERVIEW_PAGE_ROWS = [
   [
     <DocLink key="/docs/glass-view" href="/docs/glass-view">
       GlassView
@@ -30,12 +29,9 @@ const OVERVIEW_PAGE_ROWS: Array<Array<ReactNode>> = [
   ],
 ];
 
-const OVERVIEW_PAGE_CONTROL_COLUMNS: Array<string> = [
-  "Control",
-  "Behaves like",
-];
+const OVERVIEW_PAGE_CONTROL_COLUMNS = ["Control", "Behaves like"];
 
-const OVERVIEW_PAGE_CONTROL_ROWS: Array<Array<ReactNode>> = [
+const OVERVIEW_PAGE_CONTROL_ROWS = [
   [
     <DocLink key="/docs/tab-bar" href="/docs/tab-bar">
       TabBar
