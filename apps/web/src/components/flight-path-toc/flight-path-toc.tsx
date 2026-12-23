@@ -1,7 +1,6 @@
 import { AlignLeft } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useId, useMemo, useRef } from "react";
-import type { FC, KeyboardEvent, RefObject } from "react";
 import {
   FLIGHT_PATH_ROW_PITCH,
   FLIGHT_PATH_THEME_CSS,
@@ -13,20 +12,14 @@ import { FlightPathRow } from "./flight-path-row";
 import { FlightSvgLayer } from "./flight-svg-layer";
 import { useActiveRow } from "./hooks/use-active-row";
 import { useFlightPath } from "./hooks/use-flight-path";
-import type {
-  IActiveRow,
-  IFlightGeometry,
-  IFlightPath,
-  IFlightPathToc,
-  ITocItem,
-} from "./interface";
+import type { IFlightGeometry, IFlightPathToc } from "./interface";
 import {
   buildFlightGeometry,
   focusRow,
   formatTwoDigit,
 } from "./utils/flight-path-toc.util";
 
-const FlightPathTocBase: FC<IFlightPathToc> = ({
+const FlightPathTocBase = ({
   items,
   activeId,
   defaultActiveId,
@@ -39,18 +32,15 @@ const FlightPathTocBase: FC<IFlightPathToc> = ({
   enableScrollSpy = false,
   className,
   ...rest
-}: IFlightPathToc &
-  React.ComponentProps<typeof FlightPathTocBase>): React.ReactNode &
-  React.JSX.Element => {
-  const uid: string = useId().replaceAll(/[^\w-]/g, "");
-  const reducedMotion: boolean = Boolean(useReducedMotion());
-  const listRef: RefObject<HTMLUListElement | null> =
-    useRef<HTMLUListElement>(null);
-  const geometry: IFlightGeometry = useMemo<IFlightGeometry>(
-    (): IFlightGeometry => buildFlightGeometry(items),
+}: IFlightPathToc) => {
+  const uid = useId().replaceAll(/[^\w-]/g, "");
+  const reducedMotion = Boolean(useReducedMotion());
+  const listRef = useRef<HTMLUListElement>(null);
+  const geometry = useMemo<IFlightGeometry>(
+    () => buildFlightGeometry(items),
     [items],
   );
-  const { currentActiveId, activeIndex, select }: IActiveRow = useActiveRow({
+  const { currentActiveId, activeIndex, select } = useActiveRow({
     items,
     activeId,
     defaultActiveId,
@@ -58,7 +48,7 @@ const FlightPathTocBase: FC<IFlightPathToc> = ({
     enableScrollSpy,
     reducedMotion,
   });
-  const { initialIndex, refs }: IFlightPath = useFlightPath({
+  const { initialIndex, refs } = useFlightPath({
     geometry,
     activeIndex,
     showContrail,
@@ -116,7 +106,7 @@ const FlightPathTocBase: FC<IFlightPathToc> = ({
           className="relative"
           style={{ paddingTop: FLIGHT_PATH_TOP_STUB }}
         >
-          {items.map((item: ITocItem, index: number): React.JSX.Element => (
+          {items.map((item, index) => (
             <li
               key={item.id}
               style={{ height: FLIGHT_PATH_ROW_PITCH }}
@@ -126,7 +116,7 @@ const FlightPathTocBase: FC<IFlightPathToc> = ({
                 item={item}
                 active={index === activeIndex && item.id === currentActiveId}
                 onSelect={select}
-                onKeyDown={(event: KeyboardEvent<HTMLElement>) =>
+                onKeyDown={(event) =>
                   focusRow(event, listRef.current, index, items.length - 1)
                 }
               />
