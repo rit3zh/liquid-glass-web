@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import {
   ICON_SWAP_CLASS,
   ICON_SWAP_HIDDEN_CLASS,
@@ -8,12 +7,7 @@ import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IIconSwap } from "./interface";
 
-const IconSwapBase: FC<IIconSwap> = ({
-  swapped,
-  from,
-  to,
-}: IIconSwap & React.ComponentProps<typeof IconSwapBase>): React.ReactNode &
-  React.JSX.Element => {
+const IconSwapBase = ({ swapped, from, to }: IIconSwap) => {
   return (
     <span aria-hidden="true" className="grid place-items-center">
       <span
