@@ -66,23 +66,12 @@ interface IActiveRowOptions extends Pick<
   reducedMotion: boolean;
 }
 
-interface IActiveRow {
-  currentActiveId: string | undefined;
-  activeIndex: number;
-  select: (item: ITocItem) => void;
-}
-
 interface IFlightPathOptions {
   geometry: IFlightGeometry;
   activeIndex: number;
   showContrail: boolean;
   rotateAlongPath: boolean;
   reducedMotion: boolean;
-}
-
-interface IFlightPath {
-  initialIndex: number;
-  refs: IFlightPathRefs;
 }
 
 interface IFlightPathRow {
@@ -93,11 +82,9 @@ interface IFlightPathRow {
 }
 
 export {
-  type IActiveRow,
   type IActiveRowOptions,
   type IComputedNode,
   type IFlightGeometry,
-  type IFlightPath,
   type IFlightPathOptions,
   type IFlightPathRefs,
   type IFlightPathRow,
