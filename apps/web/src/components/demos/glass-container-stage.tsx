@@ -1,7 +1,5 @@
 import { useState } from "react";
-import type { FC } from "react";
 import { useDemoScheme, useDemoStage } from "@/components/demo";
-import type { TDemoElementRef, TDemoScheme } from "@/components/demo/interface";
 import {
   GlassContainer,
   GlassView,
@@ -10,10 +8,10 @@ import {
 import { Slider } from "@liquid-glass/react/slider";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const GlassContainerStageBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const [spacing, setSpacing] = useState<number>(28);
-  const stage: TDemoElementRef | undefined = useDemoStage();
-  const scheme: TDemoScheme = useDemoScheme();
+const GlassContainerStageBase = () => {
+  const [spacing, setSpacing] = useState(28);
+  const stage = useDemoStage();
+  const scheme = useDemoScheme();
 
   return (
     <>
@@ -42,7 +40,7 @@ const GlassContainerStageBase: FC = (): React.ReactNode & React.JSX.Element => {
           max={60}
           step={1}
           colorScheme={scheme}
-          valueText={(v): string => `${Math.round(v)} pixels`}
+          valueText={(v) => `${Math.round(v)} pixels`}
         />
       </div>
     </>
