@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import speakerLow from "@/assets/symbols/playground/speaker.wave.2.fill.svg?raw";
 import sun from "@/assets/symbols/playground/sun.max.fill.svg?raw";
 import { Calendar } from "@/components/calendar";
@@ -19,7 +18,7 @@ import { PlaygroundTools } from "./playground-tools";
 import { PlaygroundViewMenu } from "./playground-view-menu";
 import { PlaygroundVolume } from "./playground-volume";
 
-const PlaygroundBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PlaygroundBase = () => {
   return (
     <Demo plain className="@container block h-auto">
       <div className="grid grid-cols-[268px] justify-center gap-6 py-8 @min-[600px]:grid-cols-[268px_268px] @min-[840px]:grid-cols-[264px_252px_264px] @min-[840px]:gap-5">
