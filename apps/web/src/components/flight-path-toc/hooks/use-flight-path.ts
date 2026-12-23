@@ -1,5 +1,4 @@
 import { useMotionValue, useSpring } from "motion/react";
-import type { MotionValue } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -7,17 +6,12 @@ import {
   useRef,
   useState,
 } from "react";
-import type { RefObject } from "react";
 import {
   FLIGHT_PATH_CONTRAIL_SPAN,
   FLIGHT_PATH_FLIGHT_SPRING,
   FLIGHT_PATH_HEADING_SPRING,
 } from "@/constants/components/flight-path-toc.const";
-import type {
-  IComputedNode,
-  IFlightPath,
-  IFlightPathOptions,
-} from "../interface";
+import type { IFlightPathOptions } from "../interface";
 import {
   findArcLengthAtY,
   pointAt,
@@ -30,43 +24,29 @@ function useFlightPath({
   showContrail,
   rotateAlongPath,
   reducedMotion,
-}: IFlightPathOptions): IFlightPath {
-  const [initialIndex] = useState<number>(activeIndex);
+}: IFlightPathOptions) {
+  const [initialIndex] = useState(activeIndex);
 
-  const targetLength: MotionValue<number> = useMotionValue<number>(
+  const targetLength = useMotionValue(
     geometry.nodes[activeIndex]?.approxArcLength ?? 0,
   );
-  const flightLength: MotionValue<number> = useSpring(
-    targetLength,
-    FLIGHT_PATH_FLIGHT_SPRING,
-  );
-  const targetAngle: MotionValue<number> = useMotionValue<number>(0);
-  const heading: MotionValue<number> = useSpring(
-    targetAngle,
-    FLIGHT_PATH_HEADING_SPRING,
-  );
+  const flightLength = useSpring(targetLength, FLIGHT_PATH_FLIGHT_SPRING);
+  const targetAngle = useMotionValue(0);
+  const heading = useSpring(targetAngle, FLIGHT_PATH_HEADING_SPRING);
 
-  const measurePathRef: RefObject<SVGPathElement | null> =
-    useRef<SVGPathElement>(null);
-  const visitedPathRef: RefObject<SVGPathElement | null> =
-    useRef<SVGPathElement>(null);
-  const contrailPathRef: RefObject<SVGPathElement | null> =
-    useRef<SVGPathElement>(null);
-  const contrailGradRef: RefObject<SVGLinearGradientElement | null> =
-    useRef<SVGLinearGradientElement>(null);
-  const futureCutoutRef: RefObject<SVGPathElement | null> =
-    useRef<SVGPathElement>(null);
-  const planeGroupRef: RefObject<SVGGElement | null> =
-    useRef<SVGGElement>(null);
-  const planeCutoutRef: RefObject<SVGCircleElement | null> =
-    useRef<SVGCircleElement>(null);
-  const nodesGroupRef: RefObject<SVGGElement | null> =
-    useRef<SVGGElement>(null);
+  const measurePathRef = useRef<SVGPathElement>(null);
+  const visitedPathRef = useRef<SVGPathElement>(null);
+  const contrailPathRef = useRef<SVGPathElement>(null);
+  const contrailGradRef = useRef<SVGLinearGradientElement>(null);
+  const futureCutoutRef = useRef<SVGPathElement>(null);
+  const planeGroupRef = useRef<SVGGElement>(null);
+  const planeCutoutRef = useRef<SVGCircleElement>(null);
+  const nodesGroupRef = useRef<SVGGElement>(null);
 
-  const arcLengthsRef: RefObject<Array<number>> = useRef<Array<number>>([]);
-  const directionRef: RefObject<1 | -1> = useRef<1 | -1>(1);
-  const unwrappedAngleRef: RefObject<number> = useRef<number>(0);
-  const mountedRef: RefObject<boolean> = useRef<boolean>(false);
+  const arcLengthsRef = useRef<Array<number>>([]);
+  const directionRef = useRef<1 | -1>(1);
+  const unwrappedAngleRef = useRef<number>(0);
+  const mountedRef = useRef<boolean>(false);
 
   const turnTo = useCallback(
     (degrees: number) => {
@@ -86,19 +66,17 @@ function useFlightPath({
 
   const draw = useCallback(
     (length: number, angle: number) => {
-      const path: SVGPathElement | null = measurePathRef.current;
-      const total: number = path?.getTotalLength() ?? 0;
+      const path = measurePathRef.current;
+      const total = path?.getTotalLength() ?? 0;
       if (!path || total <= 0) {
         return;
       }
 
-      const flown: number = Math.max(0, Math.min(total, length));
-      const { x, y }: DOMPoint = path.getPointAtLength(flown);
+      const flown = Math.max(0, Math.min(total, length));
+      const { x, y } = path.getPointAtLength(flown);
 
-      const speed: number = Math.abs(flightLength.getVelocity());
-      const lift: number = reducedMotion
-        ? 1
-        : 1 + Math.min(0.08, (speed / 850) * 0.08);
+      const speed = Math.abs(flightLength.getVelocity());
+      const lift = reducedMotion ? 1 : 1 + Math.min(0.08, (speed / 850) * 0.08);
       planeGroupRef.current?.setAttribute(
         "transform",
         `translate(${x.toFixed(2)}, ${y.toFixed(2)})` +
@@ -122,12 +100,11 @@ function useFlightPath({
       );
       contrailGradRef.current?.setAttribute("y2", y.toFixed(2));
 
-      const circles: Array<never> | HTMLCollection =
-        nodesGroupRef.current?.children ?? [];
+      const circles = nodesGroupRef.current?.children ?? [];
       for (let index: number = 0; index < circles.length; index++) {
-        const circle: Element = circles[index];
-        const ahead: number = (arcLengthsRef.current[index] ?? 0) - flown;
-        const visited: boolean = ahead < 0;
+        const circle = circles[index];
+        const ahead = (arcLengthsRef.current[index] ?? 0) - flown;
+        const visited = ahead < 0;
         circle.setAttribute("opacity", Math.abs(ahead) < 8.5 ? "0" : "1");
         circle.setAttribute(
           "fill",
@@ -143,19 +120,19 @@ function useFlightPath({
   );
 
   useLayoutEffect(() => {
-    const path: SVGPathElement | null = measurePathRef.current;
-    const total: number = path?.getTotalLength() ?? 0;
+    const path = measurePathRef.current;
+    const total = path?.getTotalLength() ?? 0;
     if (!path || total <= 0) {
       return;
     }
 
-    arcLengthsRef.current = geometry.nodes.map((node: IComputedNode): number =>
+    arcLengthsRef.current = geometry.nodes.map((node) =>
       findArcLengthAtY(path, node.y, total),
     );
 
     if (!mountedRef.current) {
       mountedRef.current = true;
-      const start: number = arcLengthsRef.current[initialIndex] ?? 0;
+      const start = arcLengthsRef.current[initialIndex] ?? 0;
       targetLength.jump(start);
       flightLength.jump(start);
     }
@@ -172,21 +149,21 @@ function useFlightPath({
 
   useEffect(() => {
     const steer = (length: number) => {
-      const path: SVGPathElement | null = measurePathRef.current;
+      const path = measurePathRef.current;
       if (rotateAlongPath && path) {
-        const remaining: number = targetLength.get() - length;
-        const velocity: number = flightLength.getVelocity();
+        const remaining = targetLength.get() - length;
+        const velocity = flightLength.getVelocity();
 
         if (Math.abs(remaining) > 3.5 || Math.abs(velocity) > 25) {
-          const direction: number =
+          const direction =
             (Math.abs(velocity) > 10
               ? Math.sign(velocity)
               : Math.sign(remaining)) || directionRef.current;
-          const total: number = path.getTotalLength();
-          const behind: DOMPoint = pointAt(path, length - direction * 2, total);
-          const ahead: DOMPoint = pointAt(path, length + direction * 5, total);
-          const dx: number = ahead.x - behind.x;
-          const dy: number = ahead.y - behind.y;
+          const total = path.getTotalLength();
+          const behind = pointAt(path, length - direction * 2, total);
+          const ahead = pointAt(path, length + direction * 5, total);
+          const dx = ahead.x - behind.x;
+          const dy = ahead.y - behind.y;
           if (Math.hypot(dx, dy) > 0.05) {
             turnTo((Math.atan2(dy, dx) * 180) / Math.PI - 90);
           }
@@ -197,8 +174,8 @@ function useFlightPath({
       draw(length, heading.get());
     };
 
-    const stopLength: VoidFunction = flightLength.on("change", steer);
-    const stopHeading: VoidFunction = heading.on("change", (angle: number) =>
+    const stopLength = flightLength.on("change", steer);
+    const stopHeading = heading.on("change", (angle) =>
       draw(flightLength.get(), angle),
     );
     return () => {
@@ -208,12 +185,12 @@ function useFlightPath({
   }, [draw, flightLength, heading, rotateAlongPath, targetLength, turnTo]);
 
   useEffect(() => {
-    const target: number = arcLengthsRef.current[activeIndex];
+    const target = arcLengthsRef.current[activeIndex];
     if (target === undefined) {
       return;
     }
 
-    const distance: number = target - flightLength.get();
+    const distance = target - flightLength.get();
     if (Math.abs(distance) > 1) {
       directionRef.current = distance < 0 ? -1 : 1;
     }
