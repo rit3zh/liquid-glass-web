@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { IActiveRow, IActiveRowOptions, ITocItem } from "../interface";
+import type { IActiveRowOptions, ITocItem } from "../interface";
 
 function useActiveRow({
   items,
@@ -8,14 +8,14 @@ function useActiveRow({
   onSelect,
   enableScrollSpy,
   reducedMotion,
-}: IActiveRowOptions): IActiveRow {
+}: IActiveRowOptions) {
   const [internalActiveId, setInternalActiveId] = useState<string | undefined>(
     defaultActiveId,
   );
-  const currentActiveId: string | undefined = activeId ?? internalActiveId;
-  const activeIndex: number = Math.max(
+  const currentActiveId = activeId ?? internalActiveId;
+  const activeIndex = Math.max(
     0,
-    items.findIndex((item: ITocItem): boolean => item.id === currentActiveId),
+    items.findIndex((item) => item.id === currentActiveId),
   );
 
   useEffect(() => {
@@ -23,21 +23,12 @@ function useActiveRow({
       return;
     }
 
-    const observer: IntersectionObserver = new IntersectionObserver(
-      (entries: Array<IntersectionObserverEntry>) => {
-        const [topmost]: Array<IntersectionObserverEntry> = entries
-          .filter(
-            (entry: IntersectionObserverEntry): boolean => entry.isIntersecting,
-          )
-          .sort(
-            (
-              a: IntersectionObserverEntry,
-              b: IntersectionObserverEntry,
-            ): number => a.boundingClientRect.top - b.boundingClientRect.top,
-          );
-        const item: ITocItem | undefined = items.find(
-          ({ id }: ITocItem): boolean => id === topmost?.target.id,
-        );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [topmost] = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const item = items.find(({ id }) => id === topmost?.target.id);
         if (!item) {
           return;
         }
@@ -48,7 +39,7 @@ function useActiveRow({
     );
 
     for (const item of items) {
-      const element: HTMLElement | null = document.getElementById(item.id);
+      const element = document.getElementById(item.id);
       if (element) {
         observer.observe(element);
       }
