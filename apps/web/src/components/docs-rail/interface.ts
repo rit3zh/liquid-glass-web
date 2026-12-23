@@ -1,5 +1,6 @@
 import type { MotionValue } from "motion/react";
 import type { ComponentProps } from "react";
+import type { IRailGlyphPart } from "@/constants/interface";
 
 interface IHoverPill {
   follow: () => void;
@@ -17,4 +18,10 @@ interface IDocsRail {
   pathname: string;
 }
 
-export { type IDocsRail, type IHoverPill };
+interface IRailGlyph {
+  icon: string;
+  parts: Array<IRailGlyphPart>;
+  className?: string;
+}
+
+export { type IDocsRail, type IHoverPill, type IRailGlyph };
