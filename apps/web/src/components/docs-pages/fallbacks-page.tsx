@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { DocPage } from "@/components/doc-page";
 import { DocHeading, DocLink, DocTable, PropList } from "@/components/prose";
 import {
@@ -8,7 +7,7 @@ import {
 } from "@/constants/components/fallbacks-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const FallbacksPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const FallbacksPageBase = () => {
   return (
     <DocPage
       href="/docs/fallbacks"
