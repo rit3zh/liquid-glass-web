@@ -7,7 +7,7 @@ function followLink(
   { href, onClick, target }: TLinkClick,
 ) {
   onClick?.(event);
-  const modified: boolean =
+  const modified =
     event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
   if (event.defaultPrevented || event.button !== 0 || modified || target) {
     return;
