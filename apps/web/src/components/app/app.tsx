@@ -1,6 +1,5 @@
 import { MotionConfig } from "motion/react";
 import { Suspense } from "react";
-import type { FC } from "react";
 import { HomePage } from "@/components/home-page";
 import { usePathname } from "@/hooks/use-pathname";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
@@ -8,7 +7,7 @@ import { LazyDocsLayout } from "./lazy-docs-layout";
 import { NotFound } from "./not-found";
 import { loadDocs } from "./utils/app.util";
 
-const AppBase: FC = (): React.ReactNode & React.JSX.Element => {
+const AppBase = () => {
   const pathname = usePathname();
 
   let page = <NotFound />;
