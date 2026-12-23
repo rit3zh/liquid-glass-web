@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import type { ITocItem } from "@/components/flight-path-toc";
-import type { IDocHeadings } from "../interface";
 import { activeHeadingId, tocItems } from "../utils/docs-toc.util";
 
-function useDocHeadings(pathname: string): IDocHeadings {
+function useDocHeadings(pathname: string) {
   const [entries, setEntries] = useState<Array<ITocItem>>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     let trackFrame: number = 0;
-    const readFrame: number = requestAnimationFrame(() => {
+    const readFrame = requestAnimationFrame(() => {
       setEntries(tocItems());
       setActiveId(activeHeadingId());
     });
