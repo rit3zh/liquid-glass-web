@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import type { ComponentType, FC, RefObject } from "react";
 import { DocsPageContext } from "@/components/demo";
 import { DocsDrawer } from "@/components/docs-drawer";
 import { DocsRail } from "@/components/docs-rail";
@@ -17,15 +16,10 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import type { IDocsLayout } from "./interface";
 import { MissingPage } from "./missing-page";
 
-const DocsLayoutBase: FC<IDocsLayout> = ({
-  pathname,
-}: IDocsLayout & React.ComponentProps<typeof DocsLayoutBase>): React.ReactNode &
-  React.JSX.Element => {
-  const Page: ComponentType = DOCS_LAYOUT_ROUTES[pathname] ?? MissingPage;
-  const wide: boolean = DOCS_LAYOUT_WIDE_PAGES.has(pathname);
-  const page: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(
-    null,
-  );
+const DocsLayoutBase = ({ pathname }: IDocsLayout) => {
+  const Page = DOCS_LAYOUT_ROUTES[pathname] ?? MissingPage;
+  const wide = DOCS_LAYOUT_WIDE_PAGES.has(pathname);
+  const page = useRef<HTMLDivElement>(null);
 
   return (
     <DocsPageContext value={page}>
