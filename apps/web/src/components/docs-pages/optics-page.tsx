@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { OpticsDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import {
@@ -16,7 +15,7 @@ import {
 } from "@/constants/components/optics-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const OpticsPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const OpticsPageBase = () => {
   return (
     <DocPage
       href="/docs/optics"
