@@ -30,7 +30,9 @@ const GettingStartedPageBase = () => {
           Tailwind CSS v4. The components style themselves with utility classes.
         </li>
         <li>
-          A browser with WebGL2 for the glass itself. Anything else gets the{" "}
+          A browser with WebGL2 for the glass itself. That's{" "}
+          <DocLink href="https://caniuse.com/webgl2">97.3%</DocLink> of browsers
+          worldwide; the rest are carved in stone and get the{" "}
           <DocLink href="/docs/fallbacks">fallback</DocLink>.
         </li>
       </ul>
