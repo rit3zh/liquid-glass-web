@@ -2,7 +2,11 @@
 // that aren't public are looked up in the system's private set (`music`, `findmy`, `apple.journal`).
 //
 //   bun run symbols                                      # the ones listed in package.json
-//   swift scripts/sf-symbols-to-svg.swift <dir> <name>[:weight] …
+//   swift scripts/sf-symbols-to-svg.swift [--layers] <dir> <name>[:weight] …
+//
+// `--layers` keeps the glyph's layers apart, for icons whose parts move: one path each, bottom to
+// top, with invisible erasers marked `data-eraser` instead of cut out. A `.slash` symbol is then
+// measured without its slash, so it lines up with the plain symbol.
 //
 // The weight is regular unless given; any other is part of the file's name (`play.fill.bold.svg`).
 //
@@ -125,8 +129,37 @@ func svg(_ name: String, _ weight: NSFont.Weight) -> String {
     """
 }
 
-let args = Array(CommandLine.arguments.dropFirst())
-guard args.count > 1 else { fail("usage: sf-symbols-to-svg.swift <dir> <name>[:weight] …") }
+func layeredSvg(_ name: String, _ weight: NSFont.Weight) -> String {
+  guard
+    let image = symbolImage(name)?
+      .withSymbolConfiguration(.init(pointSize: pointSize, weight: weight)),
+    let glyph = image.representations.first?.value(forKey: "vectorGlyph") as? NSObject
+  else { fail("unknown symbol \(name)") }
+  let layers = (glyph.value(forKey: "monochromeLayers") as? [NSObject] ?? []).flatMap(leaves)
+    .compactMap { layer in cgPath(layer, "shape").map { (shape: $0, eraser: isEraser(layer)) } }
+    .filter { !$0.shape.isEmpty }
+  let drawn = layers.filter { !$0.eraser }.map(\.shape)
+  let measured = name.hasSuffix(".slash") ? drawn.dropLast() : drawn[...]
+  let box = measured.reduce(CGRect.null) { $0.union($1.boundingBoxOfPath) }
+  let scale = 1 / ((glyph.value(forKey: "scale") as? CGFloat) ?? 1)
+  var toPoints = CGAffineTransform(scaleX: scale, y: scale).translatedBy(x: -box.minX, y: -box.minY)
+  let paths = layers.map { layer in
+    "<path\(layer.eraser ? " data-eraser=\"\"" : "") d=\"\(pathData(layer.shape.copy(using: &toPoints)!))\"/>"
+  }
+  let (width, height) = (box.width * scale, box.height * scale)
+  func em(_ v: CGFloat) -> String { number(v / pointSize, places: 4) + "em" }
+  return """
+    <svg xmlns="http://www.w3.org/2000/svg" width="\(em(width))" height="\(em(height))" \
+    viewBox="0 0 \(number(width)) \(number(height))" fill="currentColor">\
+    \(paths.joined())</svg>
+
+    """
+}
+
+var args = Array(CommandLine.arguments.dropFirst())
+let layered = args.first == "--layers"
+if layered { args.removeFirst() }
+guard args.count > 1 else { fail("usage: sf-symbols-to-svg.swift [--layers] <dir> <name>[:weight] …") }
 let directory = URL(fileURLWithPath: args[0], isDirectory: true)
 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 for spec in args.dropFirst() {
@@ -134,6 +167,7 @@ for spec in args.dropFirst() {
   let (name, weightName) = (parts[0], parts.count > 1 ? parts[1] : "regular")
   guard let weight = weights[weightName] else { fail("unknown weight \(weightName)") }
   let file = weightName == "regular" ? "\(name).svg" : "\(name).\(weightName).svg"
-  try svg(name, weight).write(to: directory.appendingPathComponent(file), atomically: true, encoding: .utf8)
+  try (layered ? layeredSvg : svg)(name, weight)
+    .write(to: directory.appendingPathComponent(file), atomically: true, encoding: .utf8)
   print(file)
 }
