@@ -1,8 +1,7 @@
 import { useContext } from "react";
 import { DocsPageContext } from "../context";
-import type { TDemoElementRef } from "../interface";
 
-function useDocsPage(): TDemoElementRef | undefined {
+function useDocsPage() {
   return useContext(DocsPageContext) ?? undefined;
 }
 
