@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import {
   APP_LIST_APPS,
@@ -6,17 +5,13 @@ import {
 } from "@/constants/components/app-list.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
-import type { IAppRows, TApp } from "./interface";
+import type { IAppRows } from "./interface";
 import { appGlyph, riseStyle } from "./utils/app-list.util";
 
-const AppRowsBase: FC<IAppRows> = ({
-  names,
-  from,
-}: IAppRows & React.ComponentProps<typeof AppRowsBase>): React.ReactNode &
-  React.JSX.Element => {
+const AppRowsBase = ({ names, from }: IAppRows) => {
   return (
     <ul className="m-0 list-none px-6">
-      {names.map((name: TApp, index) => (
+      {names.map((name, index) => (
         <li
           key={name}
           className={cn(
