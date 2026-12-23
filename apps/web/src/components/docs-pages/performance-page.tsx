@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, DocLink, PropList } from "@/components/prose";
 import {
@@ -8,7 +7,7 @@ import {
 } from "@/constants/components/performance-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const PerformancePageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PerformancePageBase = () => {
   return (
     <DocPage
       href="/docs/performance"
