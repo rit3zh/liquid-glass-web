@@ -10,7 +10,7 @@ function isLeftOut(el: Element, root: Element): boolean {
 
 function groundOf(root: HTMLElement): string {
   for (let el: HTMLElement | null = root; el; el = el.parentElement) {
-    const bg: string = getComputedStyle(el).backgroundColor;
+    const bg = getComputedStyle(el).backgroundColor;
     if (bg && bg !== "transparent" && !/^rgba\(.*,\s*0\)$|\/\s*0\)$/.test(bg)) {
       return bg;
     }
@@ -23,25 +23,23 @@ function isKeyframes(effect: AnimationEffect | null): effect is KeyframeEffect {
 }
 
 function isAnimating(root: HTMLElement): boolean {
-  return root
-    .getAnimations({ subtree: true })
-    .some((animation: Animation): boolean => {
-      const { effect }: Animation = animation;
-      return (
-        animation.playState === "running" &&
-        isKeyframes(effect) &&
-        effect.getComputedTiming().iterations !== Infinity &&
-        effect.target !== null &&
-        !isLeftOut(effect.target, root) &&
-        effect
-          .getKeyframes()
-          .some((frame: ComputedKeyframe): boolean =>
-            BACKDROP_COMPOSITED_PROPERTIES.some(
-              (property: string): boolean => property in frame,
-            ),
-          )
-      );
-    });
+  return root.getAnimations({ subtree: true }).some((animation): boolean => {
+    const { effect } = animation;
+    return (
+      animation.playState === "running" &&
+      isKeyframes(effect) &&
+      effect.getComputedTiming().iterations !== Infinity &&
+      effect.target !== null &&
+      !isLeftOut(effect.target, root) &&
+      effect
+        .getKeyframes()
+        .some((frame) =>
+          BACKDROP_COMPOSITED_PROPERTIES.some(
+            (property): boolean => property in frame,
+          ),
+        )
+    );
+  });
 }
 
 export { groundOf, isAnimating, isLeftOut };
