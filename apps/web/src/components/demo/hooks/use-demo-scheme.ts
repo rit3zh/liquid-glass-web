@@ -1,8 +1,7 @@
 import { useContext } from "react";
 import { SchemeContext } from "../context";
-import type { TDemoScheme } from "../interface";
 
-function useDemoScheme(): TDemoScheme {
+function useDemoScheme() {
   return useContext(SchemeContext);
 }
 
