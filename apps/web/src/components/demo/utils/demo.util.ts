@@ -7,20 +7,19 @@ function readBackground(): boolean {
   return readItem(DEMO_BACKGROUND_STORAGE_KEY) !== "off";
 }
 
-let background: boolean =
-  typeof window === "undefined" ? true : readBackground();
+let _background = typeof window === "undefined" ? true : readBackground();
 
 function subscribeBackground(change: () => void): () => boolean {
   backgroundListeners.add(change);
   return (): boolean => backgroundListeners.delete(change);
 }
 
-function currentBackground(): boolean {
-  return background;
+function currentBackground() {
+  return _background;
 }
 
 function setBackground(on: boolean) {
-  background = on;
+  _background = on;
   storeItem(DEMO_BACKGROUND_STORAGE_KEY, on ? "on" : "off");
   for (const listener of backgroundListeners) {
     listener();
