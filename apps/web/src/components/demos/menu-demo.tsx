@@ -1,9 +1,8 @@
-import type { FC } from "react";
 import { Demo } from "@/components/demo";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { MenuStage } from "./menu-stage";
 
-const MenuDemoBase: FC = (): React.ReactNode & React.JSX.Element => {
+const MenuDemoBase = () => {
   return (
     <Demo>
       <MenuStage />
