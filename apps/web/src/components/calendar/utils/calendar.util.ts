@@ -10,7 +10,7 @@ function daysIn({ year, month }: IMonth): IMonthDays {
   };
 }
 
-function wheelClassNames(corners: string): TWheelPickerClassNames {
+function wheelClassNames<T extends string>(corners: T): TWheelPickerClassNames {
   return {
     optionItem: cn(
       CALENDAR_WHEEL_ROW_CLASS,
@@ -25,7 +25,7 @@ function wheelClassNames(corners: string): TWheelPickerClassNames {
 }
 
 function shiftMonth({ year, month }: IMonth, by: number): IMonth {
-  const date: Date = new Date(year, month + by, 1);
+  const date = new Date(year, month + by, 1);
   return { year: date.getFullYear(), month: date.getMonth() };
 }
 
