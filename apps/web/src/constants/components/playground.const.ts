@@ -1,6 +1,4 @@
 import type { ValueAnimationTransition, Variants } from "motion/react";
-import airplane from "@/assets/symbols/playground/airplane.svg?raw";
-import cellular from "@/assets/symbols/playground/antenna.radiowaves.left.and.right.svg?raw";
 import calendar from "@/assets/symbols/playground/calendar.svg?raw";
 import chevronLeft from "@/assets/symbols/playground/chevron.left.medium.svg?raw";
 import chevronRight from "@/assets/symbols/playground/chevron.right.medium.svg?raw";
@@ -9,10 +7,8 @@ import heart from "@/assets/symbols/playground/heart.svg?raw";
 import drive from "@/assets/symbols/playground/internaldrive.svg?raw";
 import list from "@/assets/symbols/playground/list.bullet.svg?raw";
 import pencil from "@/assets/symbols/playground/pencil.svg?raw";
-import hotspot from "@/assets/symbols/playground/personalhotspot.svg?raw";
 import textFormat from "@/assets/symbols/playground/textformat.svg?raw";
 import trash from "@/assets/symbols/playground/trash.svg?raw";
-import wifi from "@/assets/symbols/playground/wifi.svg?raw";
 import gridFill from "@/assets/symbols/square.grid.2x2.fill.svg?raw";
 import grid from "@/assets/symbols/square.grid.2x2.svg?raw";
 import homeFill from "@/assets/tabs/home-fill.svg?raw";
@@ -23,7 +19,6 @@ import loops from "@/assets/tabs/loops.svg?raw";
 import type {
   IPhotoArrow,
   IPlaygroundTab,
-  IRadio,
   ITool,
   IViewLayout,
   IViewOptions,
@@ -42,15 +37,6 @@ const PLAYGROUND_ACCORDION_FOLD: ISpringTransition = {
 };
 
 const PLAYGROUND_FILL_CLASS = "bg-black/5 dark:bg-white/10";
-
-const PLAYGROUND_ACTIVE_RADIOS = new Set<string>(["Wi-Fi", "Cellular"]);
-
-const PLAYGROUND_RADIOS: Array<IRadio> = [
-  { label: "Airplane Mode", svg: airplane, on: "#FF9500" },
-  { label: "Wi-Fi", svg: wifi, on: PLAYGROUND_BLUE },
-  { label: "Cellular", svg: cellular, on: "#34C759" },
-  { label: "Personal Hotspot", svg: hotspot, on: "#34C759" },
-];
 
 const PLAYGROUND_PHOTO_VIEWS = ["-41% -34%", "-3% -37%", "0% -67%"];
 
@@ -192,7 +178,6 @@ const PLAYGROUND_TABS: Array<IPlaygroundTab> = [
 export {
   PLAYGROUND_ACCORDION_FOLD,
   PLAYGROUND_ACCORDION_QUESTIONS,
-  PLAYGROUND_ACTIVE_RADIOS,
   PLAYGROUND_BLUE,
   PLAYGROUND_BUTTON_GAP,
   PLAYGROUND_FILL_CLASS,
@@ -200,7 +185,6 @@ export {
   PLAYGROUND_LOUPE_SIZE,
   PLAYGROUND_PHOTO_ARROWS,
   PLAYGROUND_PHOTO_VIEWS,
-  PLAYGROUND_RADIOS,
   PLAYGROUND_TABS,
   PLAYGROUND_TOOL_GLASS,
   PLAYGROUND_TOOL_STEP,
