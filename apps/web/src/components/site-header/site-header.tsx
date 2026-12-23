@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { Link } from "@/components/ui/link";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
@@ -6,11 +5,7 @@ import type { ISiteHeader } from "./interface";
 import { SiteMark } from "./site-mark";
 import { ThemeToggle } from "./theme-toggle";
 
-const SiteHeaderBase: FC<ISiteHeader> = ({
-  children,
-  className,
-}: ISiteHeader & React.ComponentProps<typeof SiteHeaderBase>): React.ReactNode &
-  React.JSX.Element => {
+const SiteHeaderBase = ({ children, className }: ISiteHeader) => {
   return (
     <header
       data-glass-ignore=""
