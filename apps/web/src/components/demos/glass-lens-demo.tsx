@@ -1,9 +1,8 @@
-import type { FC } from "react";
 import { Demo } from "@/components/demo";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { GlassLensStage } from "./glass-lens-stage";
 
-const GlassLensDemoBase: FC = (): React.ReactNode & React.JSX.Element => {
+const GlassLensDemoBase = () => {
   return (
     <Demo>
       <GlassLensStage />
