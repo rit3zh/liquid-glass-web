@@ -358,7 +358,7 @@ class MenuSession {
       (-state.source.width * swell) / 2,
       (-state.source.height * swell) / 2,
     );
-    state.sourceRadius = Math.min(state.source.width, state.source.height) / 2;
+    state.sourceRadius = anchor.cornerRadiusPx(state.source, density);
     state.smoothing = frame.smoothing;
     state.lensHeight = frame.lensHeight;
     state.lensAmount = frame.lensAmount;
