@@ -1,11 +1,20 @@
+import type { MotionStyle, Variants } from "motion/react";
+
 interface IDocsPageLink {
   title: string;
   href: string;
 }
 
+interface IRailGlyphPart {
+  d: string;
+  style?: MotionStyle;
+  variants: Variants;
+}
+
 interface IDocsSection {
   title: string;
   icon: string;
+  glyph: Array<IRailGlyphPart>;
   pages: Array<IDocsPageLink>;
 }
 
@@ -34,6 +43,7 @@ export {
   type IDocsPageLink,
   type IDocsSection,
   type IEaseTransition,
+  type IRailGlyphPart,
   type ISpringPhysics,
   type ISpringTransition,
   type ITimedSpringTransition,
