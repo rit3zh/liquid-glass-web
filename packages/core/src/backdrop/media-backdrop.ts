@@ -63,7 +63,7 @@ class MediaBackdrop extends Backdrop {
       this.style = found ? getComputedStyle(found) : null;
       this.failed = false;
       if (found) {
-        const signal: AbortSignal = this.stop.signal;
+        const signal = this.stop.signal;
         for (const type of ["load", "loadeddata", "seeked", "play"]) {
           found.addEventListener(type, () => this.dirty(), { signal });
         }
@@ -72,7 +72,7 @@ class MediaBackdrop extends Backdrop {
     this.dirty();
   }
 
-  get live(): boolean {
+  get live() {
     const m: TMedia | null = this.media;
     if (m && isVideo(m)) {
       return !m.paused && !m.ended;
@@ -81,7 +81,7 @@ class MediaBackdrop extends Backdrop {
   }
 
   poll() {
-    const m: TMedia | null = this.media;
+    const m = this.media;
     if (m && isVideo(m) && !m.paused && !m.ended) {
       if ("requestVideoFrameCallback" in m) {
         if (!this.frameRequested) {
