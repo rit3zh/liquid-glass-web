@@ -1,18 +1,15 @@
-import type { FC } from "react";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import { PLAYGROUND_FILL_CLASS } from "@/constants/components/playground.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IRoundButton } from "./interface";
 
-const PlaygroundRoundButtonBase: FC<IRoundButton> = ({
+const PlaygroundRoundButtonBase = ({
   label,
   svg,
   disabled,
   onClick,
-}: IRoundButton &
-  React.ComponentProps<typeof PlaygroundRoundButtonBase>): React.ReactNode &
-  React.JSX.Element => {
+}: IRoundButton) => {
   return (
     <button
       type="button"
