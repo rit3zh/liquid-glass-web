@@ -13,19 +13,11 @@ const CALENDAR_PAGE_TRANSITION: ITimedSpringTransition = {
   bounce: 0,
 };
 
-const CALENDAR_WEEKDAYS: Array<string> = [
-  "Sun",
-  "Mon",
-  "Tue",
-  "Wed",
-  "Thu",
-  "Fri",
-  "Sat",
-];
+const CALENDAR_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const CALENDAR_MONTHS: Array<IWheelOption> = Array.from(
   { length: 12 },
-  (_: unknown, month: number): IWheelOption => ({
+  (_, month) => ({
     value: month,
     label: new Intl.DateTimeFormat("en", { month: "long" }).format(
       new Date(2000, month, 1),
@@ -37,13 +29,13 @@ const CALENDAR_FIRST_YEAR = 1900;
 
 const CALENDAR_YEARS: Array<IWheelOption> = Array.from(
   { length: 201 },
-  (_: unknown, index: number): IWheelOption => ({
+  (_, index) => ({
     value: CALENDAR_FIRST_YEAR + index,
     label: String(CALENDAR_FIRST_YEAR + index),
   }),
 );
 
-const CALENDAR_DAY_NAME: Intl.DateTimeFormat = new Intl.DateTimeFormat("en", {
+const CALENDAR_DAY_NAME = new Intl.DateTimeFormat("en", {
   dateStyle: "full",
 });
 
@@ -52,12 +44,12 @@ const CALENDAR_WHEEL_HEIGHT = 192;
 const CALENDAR_SWIPE_DISTANCE = 48;
 
 const CALENDAR_PAGE_VARIANTS: Variants = {
-  before: (direction: number): TargetAndTransition => ({
+  before: (direction: number) => ({
     x: `${direction * 100}%`,
     opacity: 0,
   }),
   shown: { x: 0, opacity: 1 },
-  after: (direction: number): TargetAndTransition => ({
+  after: (direction: number) => ({
     x: `${direction * -100}%`,
     opacity: 0,
   }),
