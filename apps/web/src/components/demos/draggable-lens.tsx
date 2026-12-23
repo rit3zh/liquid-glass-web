@@ -1,16 +1,10 @@
-import type { FC } from "react";
 import { useDocsPage } from "@/components/demo";
-import type { TDemoElementRef } from "@/components/demo/interface";
 import { MotionGlassLens } from "@liquid-glass/react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IDraggableLens } from "./interface";
 
-const DraggableLensBase: FC<IDraggableLens> = ({
-  variant = "regular",
-}: IDraggableLens &
-  React.ComponentProps<typeof DraggableLensBase>): React.ReactNode &
-  React.JSX.Element => {
-  const page: TDemoElementRef | undefined = useDocsPage();
+const DraggableLensBase = ({ variant = "regular" }: IDraggableLens) => {
+  const page = useDocsPage();
   return (
     <MotionGlassLens
       variant={variant}
