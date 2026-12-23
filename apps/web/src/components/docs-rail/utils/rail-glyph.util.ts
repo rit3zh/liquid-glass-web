@@ -1,4 +1,4 @@
-function splitSymbol(svg: string): Array<string> {
+function splitSymbol(svg: string) {
   const data = / d="([^"]+)"/.exec(svg)?.[1] ?? "";
   return data.match(/M[^Z]*Z/g) ?? [];
 }
