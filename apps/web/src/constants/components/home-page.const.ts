@@ -5,6 +5,10 @@ import type {
 } from "motion/react";
 import type { THomeLoupeStyle } from "@/components/home-page/interface";
 
+const HOME_GITHUB_REPO = "rit3zh/liquid-glass-web";
+
+const HOME_BUTTON_CLASS = "h-11 rounded-full px-6 text-[15px]";
+
 const HOME_LOUPE_STYLE: THomeLoupeStyle = {
   "--loupe": "clamp(9rem, 19vw, 13.75rem)",
 };
@@ -32,6 +36,8 @@ const HOME_LOUPE_DRAG_TRANSITION: InertiaOptions = {
 };
 
 export {
+  HOME_BUTTON_CLASS,
+  HOME_GITHUB_REPO,
   HOME_IDLE_DELAY_MS,
   HOME_LOUPE_DRAG_TRANSITION,
   HOME_LOUPE_HIDDEN,
