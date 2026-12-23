@@ -1,9 +1,8 @@
-import type { ReactNode } from "react";
 import type { IPropDefinition } from "@/components/prose/interface";
 
-const FALLBACKS_PAGE_COLUMNS: Array<string> = ["When", "What you see"];
+const FALLBACKS_PAGE_COLUMNS = ["When", "What you see"];
 
-const FALLBACKS_PAGE_ROWS: Array<Array<ReactNode>> = [
+const FALLBACKS_PAGE_ROWS = [
   [
     "Before the first frame",
     "The backdrop-filter fallback, for a frame or two",
