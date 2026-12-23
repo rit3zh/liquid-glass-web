@@ -1,20 +1,17 @@
-import type { FC, HTMLAttributes } from "react";
+import type { HTMLAttributes } from "react";
 import { FLIGHT_PATH_ROW_HEIGHT } from "@/constants/components/flight-path-toc.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IFlightPathRow } from "./interface";
 import { labelInset } from "./utils/flight-path-toc.util";
 
-const FlightPathRowBase: FC<IFlightPathRow> = ({
+const FlightPathRowBase = ({
   item,
   active,
   onSelect,
   onKeyDown,
-}: IFlightPathRow &
-  React.ComponentProps<typeof FlightPathRowBase>): React.ReactNode &
-  React.JSX.Element => {
-  const current: "page" | "location" =
-    item.href && !item.href.startsWith("#") ? "page" : "location";
+}: IFlightPathRow) => {
+  const current = item.href && !item.href.startsWith("#") ? "page" : "location";
   const row: Pick<
     HTMLAttributes<HTMLElement>,
     | "aria-current"
