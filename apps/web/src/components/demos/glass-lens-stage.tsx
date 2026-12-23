@@ -17,7 +17,7 @@ const GlassLensStageBase: FC = (): React.ReactNode & React.JSX.Element => {
       <SegmentedControl
         aria-label="Variant"
         value={variant}
-        onValueChange={(v: string) => setVariant(asVariant(v))}
+        onValueChange={(v) => setVariant(asVariant(v))}
         colorScheme={scheme}
         className="absolute bottom-5 left-1/2 -translate-x-1/2"
       >
