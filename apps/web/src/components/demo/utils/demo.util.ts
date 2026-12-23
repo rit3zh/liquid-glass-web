@@ -1,17 +1,17 @@
 import { DEMO_BACKGROUND_STORAGE_KEY } from "@/constants/components/demo.const";
 import { readItem, storeItem } from "@/utils/storage.util";
 
-const backgroundListeners: Set<() => void> = new Set<() => void>();
+const backgroundListeners = new Set<() => void>();
 
-function readBackground(): boolean {
+function readBackground() {
   return readItem(DEMO_BACKGROUND_STORAGE_KEY) !== "off";
 }
 
 let _background = typeof window === "undefined" ? true : readBackground();
 
-function subscribeBackground(change: () => void): () => boolean {
+function subscribeBackground(change: () => void) {
   backgroundListeners.add(change);
-  return (): boolean => backgroundListeners.delete(change);
+  return () => backgroundListeners.delete(change);
 }
 
 function currentBackground() {
