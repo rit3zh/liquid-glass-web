@@ -1,13 +1,8 @@
-import type { FC } from "react";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { ISfSymbol } from "./interface";
 
-const SfSymbolBase: FC<ISfSymbol> = ({
-  svg,
-  className,
-}: ISfSymbol & React.ComponentProps<typeof SfSymbolBase>): React.ReactNode &
-  React.JSX.Element => {
+const SfSymbolBase = ({ svg, className }: ISfSymbol) => {
   return (
     <span
       aria-hidden="true"
