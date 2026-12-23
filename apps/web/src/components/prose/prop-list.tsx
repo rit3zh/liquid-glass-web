@@ -1,14 +1,10 @@
-import type { FC } from "react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
-import type { IPropDefinition, IPropList } from "./interface";
+import type { IPropList } from "./interface";
 
-const PropListBase: FC<IPropList> = ({
-  props,
-}: IPropList & React.ComponentProps<typeof PropListBase>): React.ReactNode &
-  React.JSX.Element => {
+const PropListBase = ({ props }: IPropList) => {
   return (
     <dl className="my-5 divide-y divide-border rounded-[18px] bg-surface px-5">
-      {props.map((prop: IPropDefinition): React.JSX.Element => (
+      {props.map((prop) => (
         <div key={prop.name} className="py-3.5">
           <dt className="flex flex-wrap items-baseline gap-x-3 font-mono text-[13px]">
             <span className="text-foreground">{prop.name}</span>
