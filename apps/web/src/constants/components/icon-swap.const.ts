@@ -1,5 +1,5 @@
 const ICON_SWAP_CLASS =
-  "col-start-1 row-start-1 grid place-items-center transition-[opacity,scale,rotate]";
+  "col-start-1 row-start-1 grid place-items-center transition-[opacity,scale]";
 
 const ICON_SWAP_SHOWN_CLASS = "delay-75 duration-300 ease-out-quint";
 
