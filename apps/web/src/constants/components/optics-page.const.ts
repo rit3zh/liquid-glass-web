@@ -2,7 +2,7 @@ import type { IPropDefinition } from "@/components/prose/interface";
 
 const OPTICS_PAGE_CODE = `import { GLASS_VARIANTS } from '@liquid-glass/core';
 
-GLASS_VARIANTS.loupe.zoom; // 1.25
+GLASS_VARIANTS.loupe.zoom;
 
 <GlassLens variant="clear" optics={{ dispersion: 0.6, glowWeight: 0.5 }} />`;
 
