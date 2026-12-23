@@ -21,9 +21,7 @@ const DemoBase: FC<IDemo> = ({
   const on: boolean = useDemoBackground() && !plain;
   const theme: TTheme = useTheme();
   const scheme: TDemoScheme = on ? "dark" : theme;
-  const stage: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(
-    null,
-  );
+  const stage = useRef<HTMLDivElement | null>(null);
 
   return (
     <figure className="my-6">
