@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import type { FC } from "react";
 import { Link } from "@/components/ui/link";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const MissingPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const MissingPageBase = () => {
   useEffect(() => {
     document.title = "Not found · Liquid Glass";
   }, []);
