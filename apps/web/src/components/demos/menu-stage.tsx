@@ -1,17 +1,15 @@
 import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
-import type { FC } from "react";
 import { useDemoScheme } from "@/components/demo";
-import type { TDemoScheme } from "@/components/demo/interface";
 import { Menu } from "@liquid-glass/react/menu";
 import { DEMOS_MENU_SORTS } from "@/constants/components/demos.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { TDemoMenuLayout } from "./interface";
 
-const MenuStageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const MenuStageBase = () => {
   const [layout, setLayout] = useState<TDemoMenuLayout>("list");
-  const [sort, setSort] = useState<string>("Title");
-  const scheme: TDemoScheme = useDemoScheme();
+  const [sort, setSort] = useState("Title");
+  const scheme = useDemoScheme();
 
   return (
     <Menu colorScheme={scheme}>
@@ -46,7 +44,7 @@ const MenuStageBase: FC = (): React.ReactNode & React.JSX.Element => {
           <Menu.Item.Title>List</Menu.Item.Title>
         </Menu.Item>
         <Menu.Separator />
-        {DEMOS_MENU_SORTS.map((title: string): React.JSX.Element => (
+        {DEMOS_MENU_SORTS.map((title) => (
           <Menu.Item
             key={title}
             id={title}
