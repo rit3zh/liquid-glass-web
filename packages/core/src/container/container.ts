@@ -62,7 +62,6 @@ class GlassContainerLayer implements IGlassLayer {
     CONTAINER_MAX_SHAPES * 3,
   );
   private lastFrame: number = 0;
-
   constructor(private spacing: number) {}
 
   get supported(): boolean {
