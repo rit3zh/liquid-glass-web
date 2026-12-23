@@ -1,13 +1,11 @@
 import { useState } from "react";
-import type { FC } from "react";
 import { useDemoScheme } from "@/components/demo";
-import type { TDemoScheme } from "@/components/demo/interface";
 import { SegmentedControl } from "@liquid-glass/react/segmented";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const PlaygroundPeriodBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const [period, setPeriod] = useState<string>("week");
-  const scheme: TDemoScheme = useDemoScheme();
+const PlaygroundPeriodBase = () => {
+  const [period, setPeriod] = useState("week");
+  const scheme = useDemoScheme();
   return (
     <SegmentedControl
       aria-label="Period"
