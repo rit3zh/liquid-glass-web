@@ -21,7 +21,7 @@ const GlassViewStageBase: FC = (): React.ReactNode & React.JSX.Element => {
         <GlassView
           variant={variant}
           interactive
-          tint="#0A84FF"
+          tint="rgb(10 132 255 / 0.7)"
           className="grid size-14 place-items-center text-white"
         >
           <Play className="size-5" fill="currentColor" />
