@@ -117,7 +117,7 @@ const APP_LIST_TABS: Record<TAppTab, Array<TApp>> = {
     "Weather",
   ],
   library: Object.keys(APP_LIST_APPS).filter(
-    (name: string): name is TApp => name in APP_LIST_APPS,
+    (name): name is TApp => name in APP_LIST_APPS,
   ),
 };
 
