@@ -1,16 +1,15 @@
-import type { TWheelPickerClassNames } from "@/components/ui/wheel-picker";
 import { CALENDAR_WHEEL_ROW_CLASS } from "@/constants/components/calendar.const";
 import { cn } from "@liquid-glass/react/utils/cn";
-import type { IMonth, IMonthDays } from "../interface";
+import type { IMonth } from "../interface";
 
-function daysIn({ year, month }: IMonth): IMonthDays {
+function daysIn({ year, month }: IMonth) {
   return {
     offset: new Date(year, month, 1).getDay(),
     count: new Date(year, month + 1, 0).getDate(),
   };
 }
 
-function wheelClassNames<T extends string>(corners: T): TWheelPickerClassNames {
+function wheelClassNames(corners: string) {
   return {
     optionItem: cn(
       CALENDAR_WHEEL_ROW_CLASS,
@@ -24,7 +23,7 @@ function wheelClassNames<T extends string>(corners: T): TWheelPickerClassNames {
   };
 }
 
-function shiftMonth({ year, month }: IMonth, by: number): IMonth {
+function shiftMonth({ year, month }: IMonth, by: number) {
   const date = new Date(year, month + by, 1);
   return { year: date.getFullYear(), month: date.getMonth() };
 }
