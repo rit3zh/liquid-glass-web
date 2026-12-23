@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { Link } from "@/components/ui/link";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import { cn } from "@liquid-glass/react/utils/cn";
@@ -6,13 +5,7 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import type { IDocsDrawerLink } from "./interface";
 import { revealLink } from "./utils/docs-drawer.util";
 
-const DocsDrawerLinkBase: FC<IDocsDrawerLink> = ({
-  page,
-  active,
-  icon,
-}: IDocsDrawerLink &
-  React.ComponentProps<typeof DocsDrawerLinkBase>): React.ReactNode &
-  React.JSX.Element => {
+const DocsDrawerLinkBase = ({ page, active, icon }: IDocsDrawerLink) => {
   return (
     <Link
       ref={active ? revealLink : undefined}
