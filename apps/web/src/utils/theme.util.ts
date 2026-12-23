@@ -2,8 +2,8 @@ import { THEME_META_COLORS, THEME_STORAGE_KEY } from "@/constants/theme.const";
 import type { TTheme } from "./interface";
 import { storeItem } from "./storage.util";
 
-function subscribeTheme(change: () => void): () => void {
-  const observer: MutationObserver = new MutationObserver(change);
+function subscribeTheme(change: () => void) {
+  const observer = new MutationObserver(change);
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
@@ -11,7 +11,7 @@ function subscribeTheme(change: () => void): () => void {
   return () => observer.disconnect();
 }
 
-function currentTheme(): TTheme {
+function currentTheme() {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
