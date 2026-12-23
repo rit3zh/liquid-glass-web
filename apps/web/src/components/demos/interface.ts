@@ -1,4 +1,3 @@
-import type { MotionValue } from "motion/react";
 import type { TAppTab } from "@/components/app-list";
 import type { TGlassVariant } from "@liquid-glass/core";
 
@@ -13,14 +12,6 @@ interface IDraggableLens {
   variant?: TGlassVariant;
 }
 
-interface IGlassMorph {
-  expanded: boolean;
-  scale: MotionValue<number>;
-  filter: MotionValue<string>;
-  spacing: number;
-  toggle: () => void;
-}
-
 interface IDemoTab {
   value: TAppTab;
   label: string;
@@ -33,7 +24,6 @@ type TDemoMenuLayout = "grid" | "list";
 export {
   type IDemoTab,
   type IDraggableLens,
-  type IGlassMorph,
   type IMaterialPicker,
   type TDemoMaterial,
   type TDemoMenuLayout,
