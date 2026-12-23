@@ -6,7 +6,6 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect } from "react";
-import type { FC } from "react";
 import {
   THEME_GLYPH_CENTER,
   THEME_GLYPH_DROPLET_RADIUS,
@@ -18,13 +17,7 @@ import {
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IThemeDroplet } from "./interface";
 
-const ThemeDropletBase: FC<IThemeDroplet> = ({
-  dark,
-  angle,
-  delay,
-}: IThemeDroplet &
-  React.ComponentProps<typeof ThemeDropletBase>): React.ReactNode &
-  React.JSX.Element => {
+const ThemeDropletBase = ({ dark, angle, delay }: IThemeDroplet) => {
   const reduced = useReducedMotion();
   const pull = useMotionValue(dark ? 1 : 0);
   const cx = useTransform(
