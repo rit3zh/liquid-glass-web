@@ -65,7 +65,7 @@ const HomePageBase = ({ onIdle }: IHomePage) => {
           />
         </div>
         <p className="mt-6 text-[clamp(1.1875rem,2.1vw,1.625rem)] leading-snug font-medium tracking-[-0.015em] text-muted-foreground select-none">
-          Light that bends. Now on the web.
+          The glass from your iPhone, in React.
         </p>
         <nav
           aria-label="Site"
