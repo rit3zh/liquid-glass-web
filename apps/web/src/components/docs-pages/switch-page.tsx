@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { SwitchDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, PropList } from "@/components/prose";
@@ -8,7 +7,7 @@ import {
 } from "@/constants/components/switch-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const SwitchPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const SwitchPageBase = () => {
   return (
     <DocPage
       href="/docs/switch"
