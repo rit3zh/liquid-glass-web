@@ -1,0 +1,35 @@
+import { SpringSpec } from "../primitives/spring-spec";
+
+const MENU_JELLY_REACH = 260;
+const MENU_JELLY_STRETCH = 16;
+const MENU_JELLY_SQUASH = 21;
+const MENU_JELLY_SHIFT = 21;
+const MENU_JELLY_CONTROL_LIFT = 4;
+const MENU_JELLY_DRAG_LEAN = 0.05;
+
+const MENU_JELLY_SPRING: SpringSpec = new SpringSpec(0.5, 0.45);
+
+const MENU_JELLY_DRAG_FOLLOW: SpringSpec = new SpringSpec(0.65, 0.18);
+
+const MENU_JELLY_LIGHT_FOLLOW: SpringSpec = new SpringSpec(0.8, 0.16);
+
+const MENU_JELLY_GLOW_IN: SpringSpec = new SpringSpec(1, 0.1);
+
+const MENU_JELLY_GLOW_OUT: SpringSpec = new SpringSpec(1, 0.5);
+
+const MENU_JELLY_TOUCH_LIGHT_RADIUS = 80;
+
+export {
+  MENU_JELLY_CONTROL_LIFT,
+  MENU_JELLY_DRAG_FOLLOW,
+  MENU_JELLY_DRAG_LEAN,
+  MENU_JELLY_GLOW_IN,
+  MENU_JELLY_GLOW_OUT,
+  MENU_JELLY_LIGHT_FOLLOW,
+  MENU_JELLY_REACH,
+  MENU_JELLY_SHIFT,
+  MENU_JELLY_SPRING,
+  MENU_JELLY_SQUASH,
+  MENU_JELLY_STRETCH,
+  MENU_JELLY_TOUCH_LIGHT_RADIUS,
+};
