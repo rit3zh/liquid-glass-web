@@ -1,27 +1,19 @@
 import { useRef } from "react";
-import type { FC, PointerEvent, RefObject } from "react";
 import { Switch } from "@liquid-glass/react/switch";
 import { useTheme } from "@/hooks/use-theme";
 import { holdSelection } from "@liquid-glass/core";
 import { cn } from "@liquid-glass/react/utils/cn";
-import type { TTheme } from "@/utils/interface";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { SchemeContext, StageContext } from "./context";
 import { useDemoBackground } from "./hooks/use-demo-background";
-import type { IDemo, TDemoScheme } from "./interface";
+import type { IDemo } from "./interface";
 import { setBackground } from "./utils/demo.util";
 
-const DemoBase: FC<IDemo> = ({
-  className,
-  children,
-  plain = false,
-  ...props
-}: IDemo & React.ComponentProps<typeof DemoBase>): React.ReactNode &
-  React.JSX.Element => {
-  const on: boolean = useDemoBackground() && !plain;
-  const theme: TTheme = useTheme();
-  const scheme: TDemoScheme = on ? "dark" : theme;
-  const stage = useRef<HTMLDivElement | null>(null);
+const DemoBase = ({ className, children, plain = false, ...props }: IDemo) => {
+  const on = useDemoBackground() && !plain;
+  const theme = useTheme();
+  const scheme = on ? "dark" : theme;
+  const stage = useRef<HTMLDivElement>(null);
 
   return (
     <figure className="my-6">
@@ -29,9 +21,7 @@ const DemoBase: FC<IDemo> = ({
         <StageContext value={stage}>
           <div
             ref={stage}
-            onPointerDownCapture={(event: PointerEvent<HTMLDivElement>) =>
-              holdSelection(event.nativeEvent)
-            }
+            onPointerDownCapture={(event) => holdSelection(event.nativeEvent)}
             className={cn(
               "relative flex h-[22rem] items-center justify-center rounded-[24px] select-none",
               on ? "bg-black text-white" : "bg-surface text-foreground",
