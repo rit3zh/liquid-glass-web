@@ -1,0 +1,3 @@
+const DOCS_TOC_ACTIVE_OFFSET = 140;
+
+export { DOCS_TOC_ACTIVE_OFFSET };
