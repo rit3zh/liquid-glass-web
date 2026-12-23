@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { WheelPicker, WheelPickerWrapper } from "@/components/ui/wheel-picker";
 import {
   CALENDAR_MONTHS,
@@ -8,12 +7,7 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import type { ICalendarWheels } from "./interface";
 import { wheelClassNames } from "./utils/calendar.util";
 
-const CalendarWheelsBase: FC<ICalendarWheels> = ({
-  shown,
-  onChange,
-}: ICalendarWheels &
-  React.ComponentProps<typeof CalendarWheelsBase>): React.ReactNode &
-  React.JSX.Element => {
+const CalendarWheelsBase = ({ shown, onChange }: ICalendarWheels) => {
   return (
     <WheelPickerWrapper className="w-full rounded-none border-0 bg-transparent px-0 shadow-none dark:bg-transparent">
       <div role="group" aria-label="Month" className="flex flex-[3]">
