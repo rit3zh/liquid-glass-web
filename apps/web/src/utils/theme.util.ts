@@ -15,12 +15,21 @@ function currentTheme(): TTheme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-function setTheme(theme: TTheme) {
+function applyTheme(theme: TTheme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", THEME_META_COLORS[theme]);
   storeItem(THEME_STORAGE_KEY, theme);
+}
+
+function setTheme(theme: TTheme) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !document.startViewTransition) {
+    applyTheme(theme);
+    return;
+  }
+  document.startViewTransition(() => applyTheme(theme));
 }
 
 export { currentTheme, setTheme, subscribeTheme };
