@@ -1,18 +1,12 @@
-import type { FC } from "react";
 import { highlight } from "sugar-high";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { CopyButton } from "./copy-button";
 import type { ICodeBlock } from "./interface";
 import { escapeHtml } from "./utils/prose.util";
 
-const CodeBlockBase: FC<ICodeBlock> = ({
-  code,
-  lang = "tsx",
-  filename,
-}: ICodeBlock & React.ComponentProps<typeof CodeBlockBase>): React.ReactNode &
-  React.JSX.Element => {
-  const source: string = code.trim();
-  const html: string = lang === "tsx" ? highlight(source) : escapeHtml(source);
+const CodeBlockBase = ({ code, lang = "tsx", filename }: ICodeBlock) => {
+  const source = code.trim();
+  const html = lang === "tsx" ? highlight(source) : escapeHtml(source);
 
   return (
     <div className="doc-code group">
