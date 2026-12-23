@@ -10,6 +10,6 @@ const TOP_BLUR_LAYERS: Array<ITopBlurLayer> = [
   { blur: 6, mask: fadeMask(45) },
 ];
 
-const TOP_BLUR_WASH_MASK: string = fadeMask(100);
+const TOP_BLUR_WASH_MASK = fadeMask(100);
 
 export { TOP_BLUR_LAYERS, TOP_BLUR_REVEAL_DISTANCE, TOP_BLUR_WASH_MASK };
