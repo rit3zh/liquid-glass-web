@@ -1,0 +1,58 @@
+import { SpringSpec } from "../primitives/spring-spec";
+
+const SWITCH_MARGIN = 36;
+const SWITCH_WIDTH = 63;
+const SWITCH_HEIGHT = 28;
+const SWITCH_THUMB_WIDTH = 37;
+const SWITCH_THUMB_HEIGHT = 24;
+const SWITCH_PADDING = 2;
+const SWITCH_TRAVEL = 22;
+const SWITCH_LIFTED_WIDTH = 58;
+const SWITCH_LIFTED_HEIGHT = 38.333333;
+const SWITCH_MINIMUM_LIFT_SECONDS = 0.22;
+const SWITCH_COLOR_SECONDS = 0.18;
+const SWITCH_TAP_SLOP = 3;
+const SWITCH_MAX_DENSITY = 3;
+
+const SWITCH_DEFAULT_INTERVAL: number = 1 / 60;
+
+const SWITCH_VALUE: SpringSpec = new SpringSpec(
+  0.75,
+  (2 * Math.PI) / Math.sqrt(438.64908),
+);
+
+const SWITCH_LIFT: SpringSpec = new SpringSpec(
+  0.625,
+  (2 * Math.PI) / Math.sqrt(541.54208),
+);
+
+const SWITCH_UNLIFT: SpringSpec = new SpringSpec(
+  0.7,
+  (2 * Math.PI) / Math.sqrt(157.91367),
+);
+
+const SWITCH_VELOCITY: SpringSpec = new SpringSpec(
+  0.5,
+  (2 * Math.PI) / Math.sqrt(300),
+);
+
+export {
+  SWITCH_COLOR_SECONDS,
+  SWITCH_DEFAULT_INTERVAL,
+  SWITCH_HEIGHT,
+  SWITCH_LIFT,
+  SWITCH_LIFTED_HEIGHT,
+  SWITCH_LIFTED_WIDTH,
+  SWITCH_MARGIN,
+  SWITCH_MAX_DENSITY,
+  SWITCH_MINIMUM_LIFT_SECONDS,
+  SWITCH_PADDING,
+  SWITCH_TAP_SLOP,
+  SWITCH_THUMB_HEIGHT,
+  SWITCH_THUMB_WIDTH,
+  SWITCH_TRAVEL,
+  SWITCH_UNLIFT,
+  SWITCH_VALUE,
+  SWITCH_VELOCITY,
+  SWITCH_WIDTH,
+};
