@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { IPropDefinition } from "@/components/prose/interface";
 
 const MENU_PAGE_CODE = `import { Menu } from '@liquid-glass/react/menu';
@@ -22,9 +21,9 @@ const MENU_PAGE_CODE = `import { Menu } from '@liquid-glass/react/menu';
   </Menu.Content>
 </Menu>`;
 
-const MENU_PAGE_PARTS_COLUMNS: Array<string> = ["Part", "What it is"];
+const MENU_PAGE_PARTS_COLUMNS = ["Part", "What it is"];
 
-const MENU_PAGE_PARTS_ROWS: Array<Array<ReactNode>> = [
+const MENU_PAGE_PARTS_ROWS = [
   [
     "Menu",
     "Holds the state. Takes colorScheme, onSelect, onOpenChange and a ref",
