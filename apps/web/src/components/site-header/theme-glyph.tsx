@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
-import type { FC } from "react";
 import {
   THEME_GLYPH_BITE,
   THEME_GLYPH_BITE_SPRING,
@@ -16,10 +15,7 @@ import { useSettledKey } from "./hooks/use-settled-key";
 import type { IThemeGlyph } from "./interface";
 import { ThemeDroplet } from "./theme-droplet";
 
-const ThemeGlyphBase: FC<IThemeGlyph> = ({
-  dark,
-}: IThemeGlyph & React.ComponentProps<typeof ThemeGlyphBase>): React.ReactNode &
-  React.JSX.Element => {
+const ThemeGlyphBase = ({ dark }: IThemeGlyph) => {
   const id = useId();
   const reduced = useReducedMotion();
   const settled = useSettledKey(dark);
