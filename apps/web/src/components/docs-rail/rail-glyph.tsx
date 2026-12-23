@@ -1,16 +1,10 @@
 import { motion } from "motion/react";
-import type { FC } from "react";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IRailGlyph } from "./interface";
 import { measureSymbol } from "./utils/rail-glyph.util";
 
-const RailGlyphBase: FC<IRailGlyph> = ({
-  icon,
-  parts,
-  className,
-}: IRailGlyph & React.ComponentProps<typeof RailGlyphBase>): React.ReactNode &
-  React.JSX.Element => {
+const RailGlyphBase = ({ icon, parts, className }: IRailGlyph) => {
   const { width, height } = measureSymbol(icon);
 
   return (
