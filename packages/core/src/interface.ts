@@ -24,7 +24,6 @@ interface IGlassOptics {
   blur: number;
   noise: number;
   saturation: number;
-
   a: number;
   b: number;
   c: number;
