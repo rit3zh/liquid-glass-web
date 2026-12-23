@@ -1,4 +1,4 @@
-function readItem(key: string): string | null {
+function readItem(key: string) {
   try {
     return localStorage.getItem(key);
   } catch {
@@ -6,7 +6,7 @@ function readItem(key: string): string | null {
   }
 }
 
-function storeItem(key: string, value: string): boolean {
+function storeItem(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
     return true;
