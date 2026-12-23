@@ -1,4 +1,3 @@
-import type { TargetAndTransition, Transition, Variants } from "motion/react";
 import {
   NUMERIC_TEXT_BLUR,
   NUMERIC_TEXT_FADE,
@@ -13,9 +12,9 @@ import {
 } from "@/constants/components/numeric-text.const";
 import type { INumericChange } from "../interface";
 
-function glyphsOf(text: string): Map<number, string> {
+function glyphsOf(text: string) {
   return new Map<number, string>(
-    Array.from(text, (glyph: string, index: number): [number, string] => [
+    Array.from(text, (glyph, index) => [
       NUMERIC_TEXT_LETTER.test(glyph)
         ? NUMERIC_TEXT_LETTER_PLACE - index
         : text.length - 1 - index,
@@ -24,22 +23,16 @@ function glyphsOf(text: string): Map<number, string> {
   );
 }
 
-function changeTo(
-  value: number,
-  text: string,
-  from: INumericChange,
-): INumericChange {
-  const before: Map<number, string> = glyphsOf(from.text);
-  const after: Map<number, string> = glyphsOf(text);
-  const places: Array<number> = [
-    ...new Set<number>([...before.keys(), ...after.keys()]),
-  ]
-    .filter((place: number): boolean => before.get(place) !== after.get(place))
-    .toSorted((a: number, b: number): number => b - a);
+function changeTo(value: number, text: string, from: INumericChange) {
+  const before = glyphsOf(from.text);
+  const after = glyphsOf(text);
+  const places = [...new Set<number>([...before.keys(), ...after.keys()])]
+    .filter((place) => before.get(place) !== after.get(place))
+    .toSorted((a, b) => b - a);
   return { value, text, direction: value > from.value ? 1 : -1, places };
 }
 
-function hiddenDigit(side: number): TargetAndTransition {
+function hiddenDigit(side: number) {
   return {
     y: `${side * NUMERIC_TEXT_TRAVEL}em`,
     scale: NUMERIC_TEXT_HIDDEN_SCALE,
@@ -48,12 +41,12 @@ function hiddenDigit(side: number): TargetAndTransition {
   };
 }
 
-function digitTiming(change: INumericChange, place: number): Transition {
-  const step: number = Math.min(
+function digitTiming(change: INumericChange, place: number) {
+  const step = Math.min(
     NUMERIC_TEXT_SEQUENCE,
     NUMERIC_TEXT_SPREAD / Math.max(change.places.length - 1, 1),
   );
-  const delay: number = Math.max(change.places.indexOf(place), 0) * step;
+  const delay = Math.max(change.places.indexOf(place), 0) * step;
   return {
     ...NUMERIC_TEXT_FADE,
     delay,
@@ -62,9 +55,9 @@ function digitTiming(change: INumericChange, place: number): Transition {
   };
 }
 
-function digitVariants(place: number): Variants {
+function digitVariants(place: number) {
   return {
-    gone: (latest: INumericChange): TargetAndTransition => ({
+    gone: (latest: INumericChange) => ({
       ...hiddenDigit(-latest.direction),
       transition: digitTiming(latest, place),
     }),
