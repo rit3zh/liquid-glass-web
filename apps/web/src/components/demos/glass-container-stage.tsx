@@ -42,7 +42,7 @@ const GlassContainerStageBase: FC = (): React.ReactNode & React.JSX.Element => {
           max={60}
           step={1}
           colorScheme={scheme}
-          valueText={(v: number): string => `${Math.round(v)} pixels`}
+          valueText={(v): string => `${Math.round(v)} pixels`}
         />
       </div>
     </>
