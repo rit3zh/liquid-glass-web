@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { GlassLensDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, DocLink, PropList } from "@/components/prose";
@@ -9,7 +8,7 @@ import {
 } from "@/constants/components/glass-lens-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const GlassLensPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const GlassLensPageBase = () => {
   return (
     <DocPage
       href="/docs/glass-lens"
