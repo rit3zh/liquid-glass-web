@@ -33,8 +33,6 @@ const DOCS_LAYOUT_ROUTES: Record<string, ComponentType> = {
   "/docs/performance": PerformancePage,
 };
 
-const DOCS_LAYOUT_WIDE_PAGES: ReadonlySet<string> = new Set<string>([
-  "/docs/playground",
-]);
+const DOCS_LAYOUT_WIDE_PAGES = new Set<string>(["/docs/playground"]);
 
 export { DOCS_LAYOUT_ROUTES, DOCS_LAYOUT_WIDE_PAGES };
