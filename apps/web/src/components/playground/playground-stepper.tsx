@@ -1,19 +1,17 @@
 import { useState } from "react";
-import type { FC } from "react";
 import minus from "@/assets/symbols/playground/minus.medium.svg?raw";
 import plus from "@/assets/symbols/playground/plus.medium.svg?raw";
 import { useDemoScheme } from "@/components/demo";
-import type { TDemoScheme } from "@/components/demo/interface";
 import { GlassView } from "@liquid-glass/react";
 import { Switch } from "@liquid-glass/react/switch";
 import { NumericText } from "@/components/ui/numeric-text";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { PlaygroundRoundButton } from "./playground-round-button";
 
-const PlaygroundStepperBase: FC = (): React.ReactNode & React.JSX.Element => {
-  const [count, setCount] = useState<number>(3);
-  const [on, setOn] = useState<boolean>(true);
-  const scheme: TDemoScheme = useDemoScheme();
+const PlaygroundStepperBase = () => {
+  const [count, setCount] = useState(3);
+  const [on, setOn] = useState(true);
+  const scheme = useDemoScheme();
   return (
     <div className="flex items-center justify-between">
       <GlassView className="flex h-12 items-center gap-1 px-2">
