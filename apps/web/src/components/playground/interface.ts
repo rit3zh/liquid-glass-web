@@ -1,5 +1,4 @@
-import type { MotionValue } from "motion/react";
-import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface IRadio {
   label: string;
@@ -18,14 +17,6 @@ interface ILevelDrag {
   y: number;
   value: number;
   height: number;
-}
-
-interface ILevelControl {
-  value: number;
-  onPointerDown: (event: PointerEvent<HTMLDivElement>) => void;
-  onPointerMove: (event: PointerEvent<HTMLDivElement>) => void;
-  onRelease: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 }
 
 interface IRoundButton {
@@ -69,13 +60,6 @@ interface ITool {
   svg: string;
 }
 
-interface IToolsMorph {
-  open: boolean;
-  scale: MotionValue<number>;
-  spacing: number;
-  toggle: () => void;
-}
-
 interface IPlaygroundTab {
   value: string;
   label: string;
@@ -92,7 +76,6 @@ interface IColumn {
 export {
   type IColumn,
   type ILevel,
-  type ILevelControl,
   type ILevelDrag,
   type IPhotoArrow,
   type IPhotoReach,
@@ -100,7 +83,6 @@ export {
   type IRadio,
   type IRoundButton,
   type ITool,
-  type IToolsMorph,
   type IViewLayout,
   type IViewOptions,
   type IViewSort,
