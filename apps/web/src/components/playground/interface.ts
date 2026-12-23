@@ -1,11 +1,5 @@
 import type { ReactNode } from "react";
 
-interface IRadio {
-  label: string;
-  svg: string;
-  on: string;
-}
-
 interface ILevel {
   label: string;
   svg: string;
@@ -80,7 +74,6 @@ export {
   type IPhotoArrow,
   type IPhotoReach,
   type IPlaygroundTab,
-  type IRadio,
   type IRoundButton,
   type ITool,
   type IViewLayout,
