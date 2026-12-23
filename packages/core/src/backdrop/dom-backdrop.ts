@@ -20,11 +20,11 @@ class DomBackdrop extends Backdrop {
   private pinned: boolean = false;
   private paintedAt: ICorner = { left: 0, top: 0 };
   private rootRect: DOMRect | null = null;
-  private readonly maxSize: number;
+  private readonly maxSize;
   private readonly resize: ResizeObserver;
   private readonly mutations: MutationObserver;
   private readonly theme: MutationObserver;
-  lastPaint: number = 0;
+  lastPaint = 0;
 
   constructor(root: HTMLElement, wake: () => void, maxTextureSize: number) {
     super(root, wake);
@@ -60,11 +60,11 @@ class DomBackdrop extends Backdrop {
     root.addEventListener("load", mark, { capture: true, signal });
     document.addEventListener(
       "scroll",
-      (e: Event) => {
+      (__e) => {
         if (
-          isElement(e.target) &&
-          root.contains(e.target) &&
-          !isLeftOut(e.target, root)
+          isElement(__e.target) &&
+          root.contains(__e.target) &&
+          !isLeftOut(__e.target, root)
         ) {
           mark();
         }
@@ -78,7 +78,7 @@ class DomBackdrop extends Backdrop {
     this.wake();
   }
 
-  get live(): boolean {
+  get live() {
     return false;
   }
 
@@ -88,8 +88,8 @@ class DomBackdrop extends Backdrop {
     if (rect.width < 1 || rect.height < 1) {
       return;
     }
-    const vw: number = window.innerWidth;
-    const vh: number = window.innerHeight;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
     const seen: ISeenBox = {
       x: Math.max(0, -rect.left),
       y: Math.max(0, -rect.top),
@@ -99,28 +99,28 @@ class DomBackdrop extends Backdrop {
     if (seen.r <= seen.x || seen.b <= seen.y) {
       return;
     }
-    const animating: boolean = isAnimating(this.root);
+    const animating = isAnimating(this.root);
     if (animating || this.animating) {
       this.markStale();
     }
     this.animating = animating;
     const r: IRect | null = this.region;
-    const covered: boolean | null =
+    const covered =
       r &&
       seen.x >= r.x &&
       seen.y >= r.y &&
       seen.r <= r.x + r.w &&
       seen.b <= r.y + r.h;
-    const moved: boolean =
+    const moved =
       this.pinned &&
       (rect.left !== this.paintedAt.left || rect.top !== this.paintedAt.top);
     if (!this.stale && covered && !moved) {
       return;
     }
-    const padX: number = this.pinned ? BACKDROP_PINNED_MARGIN : vw * 0.5;
-    const padY: number = this.pinned ? BACKDROP_PINNED_MARGIN : vh * 0.5;
-    const x: number = Math.max(0, seen.x - padX);
-    const y: number = Math.max(0, seen.y - padY);
+    const padX = this.pinned ? BACKDROP_PINNED_MARGIN : vw * 0.5;
+    const padY = this.pinned ? BACKDROP_PINNED_MARGIN : vh * 0.5;
+    const x = Math.max(0, seen.x - padX);
+    const y = Math.max(0, seen.y - padY);
     this.region = {
       x,
       y,
@@ -135,15 +135,15 @@ class DomBackdrop extends Backdrop {
     if (!ctx || !region) {
       return;
     }
-    const t0: number = performance.now();
-    const dpr: number = Math.min(window.devicePixelRatio || 1, 2);
-    const scale: number = Math.min(
+    const t0 = performance.now();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = Math.min(
       dpr,
       this.maxSize / region.w,
       this.maxSize / region.h,
     );
-    const w: number = Math.max(1, Math.ceil(region.w * scale));
-    const h: number = Math.max(1, Math.ceil(region.h * scale));
+    const w = Math.max(1, Math.ceil(region.w * scale));
+    const h = Math.max(1, Math.ceil(region.h * scale));
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w;
       this.canvas.height = h;
@@ -153,8 +153,8 @@ class DomBackdrop extends Backdrop {
     ctx.fillStyle = groundOf(this.root);
     ctx.fillRect(0, 0, w, h);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    const left: number = rect.left + region.x;
-    const top: number = rect.top + region.y;
+    const left = rect.left + region.x;
+    const top = rect.top + region.y;
     const found: IFoundLayers = { pinned: [], touched: false, loose: false };
     try {
       DomPainter.paint(ctx, this.root, {
