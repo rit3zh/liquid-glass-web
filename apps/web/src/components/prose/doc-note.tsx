@@ -1,11 +1,7 @@
-import type { FC } from "react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { IDocNote } from "./interface";
 
-const DocNoteBase: FC<IDocNote> = ({
-  children,
-}: IDocNote & React.ComponentProps<typeof DocNoteBase>): React.ReactNode &
-  React.JSX.Element => {
+const DocNoteBase = ({ children }: IDocNote) => {
   return <div className="doc-note">{children}</div>;
 };
 
