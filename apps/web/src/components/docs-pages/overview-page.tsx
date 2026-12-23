@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { OverviewDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, DocTable } from "@/components/prose";
@@ -11,7 +10,7 @@ import {
 } from "@/constants/components/overview-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const OverviewPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const OverviewPageBase = () => {
   return (
     <DocPage
       href="/docs"
