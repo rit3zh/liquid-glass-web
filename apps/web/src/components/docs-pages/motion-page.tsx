@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { MotionDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, DocLink, DocNote } from "@/components/prose";
@@ -8,7 +7,7 @@ import {
 } from "@/constants/components/motion-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const MotionPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const MotionPageBase = () => {
   return (
     <DocPage
       href="/docs/motion"
