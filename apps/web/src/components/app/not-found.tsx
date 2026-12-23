@@ -1,8 +1,7 @@
-import type { FC } from "react";
 import { Link } from "@/components/ui/link";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const NotFoundBase: FC = (): React.ReactNode & React.JSX.Element => {
+const NotFoundBase = () => {
   return (
     <main className="grid h-dvh place-items-center px-6 text-center">
       <div>
