@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { TabBarDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, PropList } from "@/components/prose";
@@ -9,7 +8,7 @@ import {
 } from "@/constants/components/tab-bar-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const TabBarPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const TabBarPageBase = () => {
   return (
     <DocPage
       href="/docs/tab-bar"
