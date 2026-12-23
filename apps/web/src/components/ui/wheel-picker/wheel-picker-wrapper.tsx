@@ -1,15 +1,12 @@
 import { WheelPickerWrapper as WheelPickerWrapperPrimitive } from "@ncdai/react-wheel-picker";
-import type { FC } from "react";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { TWheelPickerWrapper } from "./interface";
 
-const WheelPickerWrapperBase: FC<TWheelPickerWrapper> = ({
+const WheelPickerWrapperBase = ({
   className,
   ...props
-}: TWheelPickerWrapper &
-  React.ComponentProps<typeof WheelPickerWrapperBase>): React.ReactNode &
-  React.JSX.Element => {
+}: TWheelPickerWrapper) => {
   return (
     <WheelPickerWrapperPrimitive
       className={cn(
