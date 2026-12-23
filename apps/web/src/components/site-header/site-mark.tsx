@@ -1,7 +1,6 @@
-import type { FC } from "react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const SiteMarkBase: FC = (): React.ReactNode & React.JSX.Element => {
+const SiteMarkBase = () => {
   return (
     <span aria-hidden="true" className="relative block size-4">
       <span className="absolute inset-0 rounded-full bg-foreground" />
