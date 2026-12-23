@@ -1,15 +1,10 @@
-import type { FC } from "react";
 import { FlightPathToc } from "@/components/flight-path-toc";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { useDocHeadings } from "./hooks/use-doc-headings";
-import type { IDocHeadings, IDocsToc } from "./interface";
+import type { IDocsToc } from "./interface";
 
-const DocsTocBase: FC<IDocsToc> = ({
-  pathname,
-}: IDocsToc & React.ComponentProps<typeof DocsTocBase>): React.ReactNode &
-  React.JSX.Element => {
-  const { entries, activeId, setActiveId }: IDocHeadings =
-    useDocHeadings(pathname);
+const DocsTocBase = ({ pathname }: IDocsToc) => {
+  const { entries, activeId, setActiveId } = useDocHeadings(pathname);
 
   if (entries.length < 2) {
     return <div aria-hidden="true" className="hidden xl:block" />;
