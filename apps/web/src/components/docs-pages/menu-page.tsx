@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { MenuDemo } from "@/components/demos";
 import { DocPage } from "@/components/doc-page";
 import { CodeBlock, DocHeading, DocTable, PropList } from "@/components/prose";
@@ -16,7 +15,7 @@ import {
 } from "@/constants/components/menu-page.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 
-const MenuPageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const MenuPageBase = () => {
   return (
     <DocPage
       href="/docs/menu"
