@@ -6,7 +6,7 @@ function isMedia(el: Element | null): el is TMedia {
   return el !== null && (isImage(el) || isVideo(el) || isCanvas(el));
 }
 
-function naturalSize(el: TMedia): [number, number] {
+function naturalSize<T extends TMedia>(el: T): [number, number] {
   if (isImage(el)) {
     return [el.naturalWidth, el.naturalHeight];
   }
@@ -16,8 +16,8 @@ function naturalSize(el: TMedia): [number, number] {
   return [el.width, el.height];
 }
 
-function isReady(el: TMedia): boolean {
-  const [w, h]: [number, number] = naturalSize(el);
+function isReady(el: TMedia) {
+  const [w, h] = naturalSize<TMedia>(el);
   if (w === 0 || h === 0) {
     return false;
   }
@@ -52,7 +52,7 @@ function contentBox(
   rect: DOMRect,
   style: CSSStyleDeclaration,
 ): IRect {
-  const [nw, nh]: [number, number] = naturalSize(el);
+  const [nw, nh]: [number, number] = naturalSize<TMedia>(el);
   let w: number = rect.width;
   let h: number = rect.height;
   const cover: number = Math.max(rect.width / nw, rect.height / nh);
