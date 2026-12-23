@@ -1,20 +1,16 @@
 import { LayoutGroup, motion } from "motion/react";
 import { useId, useState } from "react";
-import type { FC } from "react";
 import { Morph } from "@/components/ui/morph";
 import { PROSE_TAB_PILL_TRANSITION } from "@/constants/components/prose.const";
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { CopyButton } from "./copy-button";
-import type { ICodeTab, ICodeTabs } from "./interface";
+import type { ICodeTabs } from "./interface";
 
-const CodeTabsBase: FC<ICodeTabs> = ({
-  tabs,
-}: ICodeTabs & React.ComponentProps<typeof CodeTabsBase>): React.ReactNode &
-  React.JSX.Element => {
-  const groupId: string = useId();
-  const [selected, setSelected] = useState<number>(0);
-  const tab: ICodeTab = tabs[selected] ?? tabs[0];
+const CodeTabsBase = ({ tabs }: ICodeTabs) => {
+  const groupId = useId();
+  const [selected, setSelected] = useState(0);
+  const tab = tabs[selected] ?? tabs[0];
   if (!tab) {
     return <></>;
   }
@@ -23,8 +19,8 @@ const CodeTabsBase: FC<ICodeTabs> = ({
     <div className="my-5">
       <LayoutGroup id={groupId}>
         <div role="tablist" className="isolate mb-2 flex gap-1 px-1">
-          {tabs.map((item: ICodeTab, index: number): React.JSX.Element => {
-            const active: boolean = index === selected;
+          {tabs.map((item, index) => {
+            const active = index === selected;
             return (
               <button
                 key={item.label}
