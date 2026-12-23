@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -10,12 +9,7 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import { useGithubStars } from "./hooks/use-github-stars";
 import type { IGithubStars } from "./interface";
 
-const GithubStarsBase: FC<IGithubStars> = ({
-  repo,
-  locales = "en-US",
-}: IGithubStars &
-  React.ComponentProps<typeof GithubStarsBase>): React.ReactNode &
-  React.JSX.Element => {
+const GithubStarsBase = ({ repo, locales = "en-US" }: IGithubStars) => {
   const stars = useGithubStars(repo);
   const counted = stars !== null;
 
