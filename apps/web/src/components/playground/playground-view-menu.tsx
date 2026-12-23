@@ -1,11 +1,9 @@
 import { useState } from "react";
-import type { FC } from "react";
 import reset from "@/assets/symbols/playground/arrow.counterclockwise.svg?raw";
 import chevronDown from "@/assets/symbols/playground/chevron.down.medium.svg?raw";
 import heart from "@/assets/symbols/playground/heart.svg?raw";
 import grid from "@/assets/symbols/square.grid.2x2.svg?raw";
 import { useDemoScheme } from "@/components/demo";
-import type { TDemoScheme } from "@/components/demo/interface";
 import { Menu } from "@liquid-glass/react/menu";
 import { SfSymbol } from "@/components/ui/sf-symbol";
 import {
@@ -14,18 +12,14 @@ import {
   PLAYGROUND_VIEW_SORTS,
 } from "@/constants/components/playground.const";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
-import type { IViewLayout, IViewOptions, IViewSort } from "./interface";
+import type { IViewOptions } from "./interface";
 import { rowIcon } from "./utils/row-icon.util";
 
-const PlaygroundViewMenuBase: FC = (): React.ReactNode & React.JSX.Element => {
+const PlaygroundViewMenuBase = () => {
   const [view, setView] = useState<IViewOptions>(PLAYGROUND_VIEW_DEFAULT);
-  const scheme: TDemoScheme = useDemoScheme();
-  const layout: IViewLayout | undefined = PLAYGROUND_VIEW_LAYOUTS.find(
-    ({ id }: IViewLayout): boolean => id === view.layout,
-  );
-  const sort: IViewSort | undefined = PLAYGROUND_VIEW_SORTS.find(
-    ({ id }: IViewSort): boolean => id === view.sort,
-  );
+  const scheme = useDemoScheme();
+  const layout = PLAYGROUND_VIEW_LAYOUTS.find(({ id }) => id === view.layout);
+  const sort = PLAYGROUND_VIEW_SORTS.find(({ id }) => id === view.sort);
 
   return (
     <Menu colorScheme={scheme}>
@@ -43,48 +37,44 @@ const PlaygroundViewMenuBase: FC = (): React.ReactNode & React.JSX.Element => {
         />
       </Menu.Trigger>
       <Menu.Content>
-        {PLAYGROUND_VIEW_LAYOUTS.map(
-          ({ id, title, svg }: IViewLayout): React.JSX.Element => (
+        {PLAYGROUND_VIEW_LAYOUTS.map(({ id, title, svg }) => (
+          <Menu.Item
+            key={id}
+            id={id}
+            checked={view.layout === id}
+            onSelect={() => setView({ ...view, layout: id })}
+          >
+            {rowIcon(svg)}
+            <Menu.Item.Title>{title}</Menu.Item.Title>
+          </Menu.Item>
+        ))}
+        <Menu.Separator />
+        <Menu.Label>Sort By</Menu.Label>
+        {PLAYGROUND_VIEW_SORTS.map(({ id, title, svg, orders }) => {
+          const chosen = view.sort === id;
+          return (
             <Menu.Item
               key={id}
               id={id}
-              checked={view.layout === id}
-              onSelect={() => setView({ ...view, layout: id })}
+              checked={chosen}
+              onSelect={() =>
+                setView({
+                  ...view,
+                  sort: id,
+                  reversed: chosen ? !view.reversed : false,
+                })
+              }
             >
               {rowIcon(svg)}
               <Menu.Item.Title>{title}</Menu.Item.Title>
+              {chosen ? (
+                <Menu.Item.Subtitle>
+                  {orders[view.reversed ? 1 : 0]}
+                </Menu.Item.Subtitle>
+              ) : null}
             </Menu.Item>
-          ),
-        )}
-        <Menu.Separator />
-        <Menu.Label>Sort By</Menu.Label>
-        {PLAYGROUND_VIEW_SORTS.map(
-          ({ id, title, svg, orders }: IViewSort): React.JSX.Element => {
-            const chosen: boolean = view.sort === id;
-            return (
-              <Menu.Item
-                key={id}
-                id={id}
-                checked={chosen}
-                onSelect={() =>
-                  setView({
-                    ...view,
-                    sort: id,
-                    reversed: chosen ? !view.reversed : false,
-                  })
-                }
-              >
-                {rowIcon(svg)}
-                <Menu.Item.Title>{title}</Menu.Item.Title>
-                {chosen ? (
-                  <Menu.Item.Subtitle>
-                    {orders[view.reversed ? 1 : 0]}
-                  </Menu.Item.Subtitle>
-                ) : null}
-              </Menu.Item>
-            );
-          },
-        )}
+          );
+        })}
         <Menu.Separator />
         <Menu.Item
           id="favorites"
