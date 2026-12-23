@@ -40,11 +40,6 @@ interface IPropList {
   props: Array<IPropDefinition>;
 }
 
-interface ICopy {
-  copied: boolean;
-  copy: () => Promise<void>;
-}
-
 interface ICodeBlock {
   code: string;
   lang?: "tsx" | "sh" | "css";
@@ -67,7 +62,6 @@ export {
   type ICodeBlock,
   type ICodeTab,
   type ICodeTabs,
-  type ICopy,
   type ICopyButton,
   type IDocHeading,
   type IDocLink,
