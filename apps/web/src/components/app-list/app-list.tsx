@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import type { FC } from "react";
 import {
   APP_LIST_LEAD_ROWS,
   APP_LIST_RISE_CLASS,
@@ -9,23 +8,19 @@ import {
 import { cn } from "@liquid-glass/react/utils/cn";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import { AppRows } from "./app-rows";
-import type { IAppList, TApp, TAppTab } from "./interface";
+import type { IAppList, TAppTab } from "./interface";
 import { riseStyle } from "./utils/app-list.util";
 
-const AppListBase: FC<IAppList> = ({
-  tab,
-  label,
-}: IAppList & React.ComponentProps<typeof AppListBase>): React.ReactNode &
-  React.JSX.Element => {
-  const scroller = useRef<HTMLDivElement | null>(null);
+const AppListBase = ({ tab, label }: IAppList) => {
+  const scroller = useRef<HTMLDivElement>(null);
   const offsets = useRef<Map<TAppTab, number>>(new Map<TAppTab, number>());
-  const [collapsed, setCollapsed] = useState<boolean>(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   useLayoutEffect(() => {
     scroller.current?.scrollTo(0, offsets.current.get(tab) ?? 0);
   }, [tab]);
 
-  const names: Array<TApp> = APP_LIST_TABS[tab];
+  const names = APP_LIST_TABS[tab];
   return (
     <>
       <div
@@ -35,7 +30,7 @@ const AppListBase: FC<IAppList> = ({
         tabIndex={0}
         className="no-scrollbar absolute inset-0 overflow-y-auto outline-none"
         onScroll={(e) => {
-          const top: number = e.currentTarget.scrollTop;
+          const top = e.currentTarget.scrollTop;
           offsets.current.set(tab, top);
           setCollapsed(top > APP_LIST_TITLE_HEIGHT);
         }}
