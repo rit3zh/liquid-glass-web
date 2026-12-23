@@ -23,19 +23,18 @@ import { registerComponent } from "@liquid-glass/react/utils/register-component"
 import { CalendarDays } from "./calendar-days";
 import { CalendarWheels } from "./calendar-wheels";
 import { useShownMonth } from "./hooks/use-shown-month";
-import type { ICalendarArrow, IMonthDays, IShownMonth } from "./interface";
+import type { ICalendarArrow } from "./interface";
 import { daysIn } from "./utils/calendar.util";
 
 const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
   const [today] = useState<Date>((): Date => new Date());
   const [selected, setSelected] = useState<Date>(today);
-  const { shown, setShown, direction, turn }: IShownMonth =
-    useShownMonth(today);
+  const { shown, setShown, direction, turn } = useShownMonth(today);
   const [choosing, setChoosing] = useState<boolean>(false);
-  const swiped: RefObject<boolean> = useRef<boolean>(false);
+  const swiped = useRef<boolean>(false);
 
-  const { offset, count }: IMonthDays = daysIn(shown);
-  const weeks: number = Math.ceil((offset + count) / 7);
+  const { offset, count } = daysIn(shown);
+  const weeks = Math.ceil((offset + count) / 7);
 
   return (
     <GlassView className="rounded-[28px] px-3 pt-2.5 pb-3 [--blue:#007AFF] dark:[--blue:#0A84FF]">
@@ -67,19 +66,17 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
             choosing && "opacity-0",
           )}
         >
-          {CALENDAR_ARROWS.map(
-            ({ label, svg, by }: ICalendarArrow): React.JSX.Element => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                onClick={() => turn(by)}
-                className="grid size-8 place-items-center rounded-full active:opacity-40"
-              >
-                <SfSymbol svg={svg} className="text-[18px]" />
-              </button>
-            ),
-          )}
+          {CALENDAR_ARROWS.map(({ label, svg, by }: ICalendarArrow) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => turn<number>(by)}
+              className="grid size-8 place-items-center rounded-full active:opacity-40"
+            >
+              <SfSymbol svg={svg} className="text-[18px]" />
+            </button>
+          ))}
         </div>
       </div>
       <motion.div
@@ -117,9 +114,11 @@ const CalendarBase: FC = (): React.ReactNode & React.JSX.Element => {
                 aria-hidden="true"
                 className="grid h-6 grid-cols-7 place-items-center text-[11px] font-semibold text-black/30 uppercase dark:text-white/30"
               >
-                {CALENDAR_WEEKDAYS.map((name: string): React.JSX.Element => (
-                  <span key={name}>{name}</span>
-                ))}
+                {CALENDAR_WEEKDAYS.map(
+                  (name: string): React.JSX.Element => (
+                    <span key={name}>{name}</span>
+                  ),
+                )}
               </div>
               <div className="relative">
                 <AnimatePresence initial={false} custom={direction}>
