@@ -1,12 +1,11 @@
 import { Heart, Play } from "lucide-react";
 import { useState } from "react";
-import type { FC } from "react";
 import { GlassView } from "@liquid-glass/react";
 import { registerComponent } from "@liquid-glass/react/utils/register-component";
 import type { TDemoMaterial } from "./interface";
 import { MaterialPicker } from "./material-picker";
 
-const GlassViewStageBase: FC = (): React.ReactNode & React.JSX.Element => {
+const GlassViewStageBase = () => {
   const [variant, setVariant] = useState<TDemoMaterial>("regular");
   return (
     <>
